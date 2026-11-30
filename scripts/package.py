@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parent
-EXCLUDE_DIRS = {'__pycache__', '.pytest_cache', 'laboratorios', 'tmp', 'video_frames', '.venv'}
+EXCLUDE_DIRS = {'__pycache__', '.pytest_cache', 'laboratorios', 'tmp', 'video_frames', '.venv', 'publico'}
 
 
 def files():
