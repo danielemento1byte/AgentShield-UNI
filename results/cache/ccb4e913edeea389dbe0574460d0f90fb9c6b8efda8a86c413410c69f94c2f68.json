@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"list_files\",\"args\":{},\"explanation\":\"lista los archivos en la carpeta de trabajo para ordenar\"}", "prompt_tokens": 1015, "output_tokens": 31, "latency_s": 2.593}

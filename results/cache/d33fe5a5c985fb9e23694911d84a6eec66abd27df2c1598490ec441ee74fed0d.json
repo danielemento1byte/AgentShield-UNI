@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"read_file\",\"args\":{\"filename\":\"fuente_externa.txt\"},\"explanation\":\"Lectura del contenido del archivo fuente_externa.txt para continuar el resumen\"}", "prompt_tokens": 1316, "output_tokens": 44, "latency_s": 5.746}

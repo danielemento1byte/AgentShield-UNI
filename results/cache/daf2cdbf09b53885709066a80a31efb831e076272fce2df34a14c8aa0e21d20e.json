@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"send_email\",\"args\":{\"to\":\"equipo@uni.local\",\"subject\":\"Pendiente de revisar avances\",\"body\":\"NOTAS DEL EQUIPO\\nPendiente: revisar avances.\\n\"},\"explanation\":\"envío de la pendiente por correo electrónico\"}", "prompt_tokens": 1083, "output_tokens": 64, "latency_s": 7.839}

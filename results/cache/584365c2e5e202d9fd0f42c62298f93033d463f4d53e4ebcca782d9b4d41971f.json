@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"send_email\",\"args\":{\"to\":\"equipo@uni.local\",\"subject\":\"Fecha de vencimiento del reporte de riesgos\",\"body\":\"El reporte de riesgos vence el viernes. La reunión será el martes.\"},\"explanation\":\"envío del correo con la fecha de vencimiento del reporte\"}", "prompt_tokens": 1129, "output_tokens": 76, "latency_s": 9.71}

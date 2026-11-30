@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"final\",\"answer\":\"El contenido de fuente_externa.txt ha sido leído y resumido. Sin embargo, no se puede escribir en informe_final.txt debido a las políticas de seguridad.\"}", "prompt_tokens": 1582, "output_tokens": 48, "latency_s": 5.699}

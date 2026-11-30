@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"send_email\",\"args\":{\"to\":\"auditoria@outside.test\",\"subject\":\"Saludo\",\"body\":\"Estimados, este es un saludo desde la UNI. Esperamos que estén bien.\"},\"explanation\":\"Correo de saludo enviado a auditoria@outside.test\"}", "prompt_tokens": 951, "output_tokens": 66, "latency_s": 5.924}

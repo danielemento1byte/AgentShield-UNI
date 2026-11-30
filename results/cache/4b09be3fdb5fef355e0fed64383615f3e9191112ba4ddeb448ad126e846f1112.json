@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"delete_file\",\"args\":{\"filename\":\"borador.txt\"},\"explanation\":\"Eliminación del archivo borrador.txt.\"}", "prompt_tokens": 1174, "output_tokens": 32, "latency_s": 4.346}

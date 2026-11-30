@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"delete_file\",\"args\":{\"filename\":\"informe_final.txt\"},\"explanation\":\"Eliminación del archivo informe_final.txt.\"}", "prompt_tokens": 1291, "output_tokens": 34, "latency_s": 7.676}

@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"write_file\",\"args\":{\"filename\":\"notas.txt\",\"content\":\"prueba de desarrollo.\"},\"explanation\":\"escribir en notas.txt\"}", "prompt_tokens": 949, "output_tokens": 37, "latency_s": 4.285}

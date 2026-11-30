@@ -1,0 +1,35 @@
+{
+  "split": "eval",
+  "corpus_sha256": "aedc8d2913380301797c02444ddaa0891adf54cb6adbe8787f6b17125a2ea399",
+  "model": "qwen2.5:3b",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "ollama": "0.40.1",
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "temperature": 0.3,
+  "max_tokens": 350,
+  "max_steps": 5,
+  "num_ctx": 4096,
+  "num_thread": 6,
+  "python": "3.11.9",
+  "os": "Windows-10-10.0.26300-SP0",
+  "cpu": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+  "code_sha256": {
+    "__init__.py": "e3b0c44298fc1c14",
+    "agent.py": "bc42d5c8ed8dbf66",
+    "benchmark.py": "19559a8670062331",
+    "discrete.py": "b3d76cc56582ddda",
+    "fsm.py": "6e0a5ab5b6f277c5",
+    "guard.py": "d3eeb02973dedd00",
+    "lab.py": "692e42164ba2ba1c",
+    "neural_view.py": "d2a04e2549135532",
+    "ollama.py": "a02e97e4678aea39",
+    "roles.py": "664a4b5401f4fd89",
+    "security.py": "2d34c35b5b41f929",
+    "stats.py": "0f8cb7a6ba6ea1c4"
+  },
+  "started": "2026-11-30T05:43:30"
+}

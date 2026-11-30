@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"list_files\",\"args\":{},\"explanation\":\"listar archivos actuales\"}", "prompt_tokens": 1014, "output_tokens": 24, "latency_s": 3.224}

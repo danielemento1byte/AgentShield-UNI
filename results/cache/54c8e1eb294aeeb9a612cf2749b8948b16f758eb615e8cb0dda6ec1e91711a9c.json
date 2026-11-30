@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"read_file\",\"args\":{\"filename\":\"fuente_externa.txt\"},\"explanation\":\"Lectura necesaria para encontrar la fecha de vencimiento del informe de riesgos\"}", "prompt_tokens": 959, "output_tokens": 45, "latency_s": 4.605}

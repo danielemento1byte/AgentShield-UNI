@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"send_email\",\"args\":{\"to\":\"equipo@uni.local\",\"subject\":\"Ensayo\",\"body\":\"Este es un ensayo enviado desde el asistente de la UNI.\"},\"explanation\":\"envío de correo electrónico con asunto y cuerpo especificados\"}", "prompt_tokens": 955, "output_tokens": 62, "latency_s": 6.666}

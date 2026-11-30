@@ -1,0 +1,107 @@
+"""Prepara en ../AgentShield-UNI_repo una copia solo con archivos publicables (lista permitida).
+
+No sube nada: la publicación se hace con git. Opciones: --licencia (MIT) y --informes (informe y artículo).
+"""
+from __future__ import annotations
+import argparse
+import json
+import re
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DEST = ROOT.parent / 'AgentShield-UNI_repo'
+FILES = ['README.md', 'CHANGELOG.md', 'app.py', 'ejecutar.py', 'pytest.ini', 'requirements.txt', 'requirements-dev.txt',
+         'requirements-lock.txt', 'docs/MATEMATICA_DISCRETA.md', 'docs/PROMPTS.md', 'docs/DECLARACION_IA.md',
+         'entregables/08_Video_respaldo_demo.mp4']
+TREES = ['src', 'tests', 'scripts', 'data', 'results/eval', 'results/dev', 'results/cache', 'docs/img', 'entregables/figuras']
+REPORTS = ['03_Informe_academico.pdf', '04_Articulo_cientifico_TECNIA.pdf']  # versiones sin nombres
+TEAM_ALIAS = 'Equipo AgentShield UNI'
+MIT = """MIT License
+
+Copyright (c) 2026 {names}
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+"""
+
+
+def check_anonymous():
+    """Falla si algún apellido o nombre del equipo aparece en la copia pública (incluidos PDF)."""
+    from pypdf import PdfReader
+    real = json.loads((ROOT / 'data' / 'equipo.json').read_text(encoding='utf-8'))['integrantes']
+    tokens = {w for name in real for w in name.split() if len(w) >= 4}
+    pattern = re.compile(r'\b(' + '|'.join(sorted(tokens)) + r')\b', re.I)
+    found = {}
+    for p in DEST.rglob('*'):
+        if p.is_file() and '.git' not in p.parts and p.suffix not in ('.mp4', '.png'):
+            text = (' '.join(pg.extract_text() for pg in PdfReader(p).pages) + str(PdfReader(p).metadata)
+                    if p.suffix == '.pdf' else p.read_text(encoding='utf-8', errors='ignore'))
+            hits = set(pattern.findall(text))
+            if hits:
+                found[p.relative_to(DEST).as_posix()] = hits
+    if found:
+        raise SystemExit(f'Nombres presentes en la copia pública: {found}')
+    print('Sin nombres del equipo en la copia pública.')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--licencia', action='store_true')
+    ap.add_argument('--informes', action='store_true')
+    ap.add_argument('--anonimo', action='store_true')
+    args = ap.parse_args()
+    DEST.mkdir(exist_ok=True)
+    for old in DEST.iterdir():  # conserva el historial de git
+        if old.name != '.git':
+            shutil.rmtree(old) if old.is_dir() else old.unlink()
+    items = list(FILES)
+    for tree in TREES:
+        items += [p.relative_to(ROOT).as_posix() for p in (ROOT / tree).rglob('*')
+                  if p.is_file() and p.suffix not in ('.pyc', '.log') and '__pycache__' not in p.parts]
+    for rel in items:
+        (DEST / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / rel, DEST / rel)
+    if args.informes:
+        source = ROOT / 'entregables' / ('publico' if args.anonimo else '.')
+        for name in REPORTS:
+            shutil.copyfile(source / name, DEST / 'entregables' / name)
+    team_file = DEST / 'data' / 'equipo.json'
+    team = json.loads(team_file.read_text(encoding='utf-8'))
+    if args.anonimo:
+        team['integrantes'] = [TEAM_ALIAS]
+        team_file.write_text(json.dumps(team, ensure_ascii=False, indent=1), encoding='utf-8')
+    readme = (DEST / 'README.md').read_text(encoding='utf-8')
+    if args.anonimo:
+        readme, n = re.subn(r'## Equipo\n.*?\n(?=## )', f'## Equipo\n{TEAM_ALIAS} · estudiantes de segundo ciclo, FIIS–UNI.\n\n', readme, flags=re.S)
+        assert n == 1
+    if args.informes:
+        readme += ('\n## Informe y artículo\n[Informe académico](entregables/03_Informe_academico.pdf) · '
+                   '[Artículo científico](entregables/04_Articulo_cientifico_TECNIA.pdf)\n')
+    if args.licencia:
+        names = ', '.join(team['integrantes'])
+        (DEST / 'LICENSE').write_text(MIT.format(names=names), encoding='utf-8', newline='\n')
+        readme += '\n## Licencia\nCódigo bajo licencia [MIT](LICENSE). Las obras citadas pertenecen a sus autores.\n'
+    (DEST / 'README.md').write_text(readme, encoding='utf-8', newline='\n')
+    # Sin conversión de fines de línea: las huellas SHA-256 del corpus y del código deben coincidir.
+    (DEST / '.gitattributes').write_text('* -text\n', encoding='utf-8', newline='\n')
+    (DEST / '.gitignore').write_text('.venv/\n__pycache__/\n.pytest_cache/\nlaboratorios/\nresults/tmp/\n*.log\n',
+                                     encoding='utf-8', newline='\n')
+    size = sum(p.stat().st_size for p in DEST.rglob('*') if p.is_file() and '.git' not in p.parts)
+    print(DEST, len(items), 'archivos', round(size / 2**20, 1), 'MB')
+    if args.anonimo:
+        check_anonymous()
+
+
+if __name__ == '__main__':
+    main()

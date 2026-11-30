@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"list_files\",\"args\":{},\"explanation\":\"lista los archivos actuales en la carpeta para su posterior manejo\"}", "prompt_tokens": 1024, "output_tokens": 33, "latency_s": 4.279}

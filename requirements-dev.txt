@@ -1,0 +1,9 @@
+-r requirements.txt
+pytest>=8
+python-docx>=1.1
+python-pptx>=1.0
+openpyxl>=3.1
+qrcode>=7
+reportlab>=4
+pypdf>=4
+pywin32>=306 ; sys_platform == "win32"

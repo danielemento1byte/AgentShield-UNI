@@ -1,0 +1,615 @@
+{
+ "10.1145/3605764.3623985": {
+  "verified": true,
+  "title": "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+  "authors": [
+   "Greshake, Kai",
+   "Abdelnabi, Sahar",
+   "Mishra, Shailesh",
+   "Endres, Christoph",
+   "Holz, Thorsten",
+   "Fritz, Mario"
+  ],
+  "venue": "Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security",
+  "publisher": "ACM",
+  "year": 2023,
+  "type": "proceedings-article",
+  "page": "79-90",
+  "volume": null,
+  "issue": null,
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 3629,
+   "source": "ACM Workshop on Artificial Intelligence and Security (AISec)",
+   "source_type": "conference",
+   "indexed_in": [
+    "arxiv",
+    "crossref",
+    "datacite"
+   ]
+  }
+ },
+ "10.18653/v1/2024.findings-acl.624": {
+  "verified": true,
+  "title": "InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents",
+  "authors": [
+   "Zhan, Qiusi",
+   "Liang, Zhixiang",
+   "Ying, Zifan",
+   "Kang, Daniel"
+  ],
+  "venue": "Findings of the Association for Computational Linguistics ACL 2024",
+  "publisher": "Association for Computational Linguistics",
+  "year": 2024,
+  "type": "proceedings-article",
+  "page": "10471-10506",
+  "volume": null,
+  "issue": null,
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 1434,
+   "source": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+   "source_type": "conference",
+   "indexed_in": [
+    "arxiv",
+    "crossref",
+    "datacite"
+   ]
+  }
+ },
+ "10.1145/3690624.3709179": {
+  "verified": true,
+  "title": "Benchmarking and Defending against Indirect Prompt Injection Attacks on Large Language Models",
+  "authors": [
+   "Yi, Jingwei",
+   "Xie, Yueqi",
+   "Zhu, Bin",
+   "Kiciman, Emre",
+   "Sun, Guangzhong",
+   "Xie, Xing",
+   "Wu, Fangzhao"
+  ],
+  "venue": "Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1",
+  "publisher": "ACM",
+  "year": 2025,
+  "type": "proceedings-article",
+  "page": "1809-1820",
+  "volume": null,
+  "issue": null,
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 658,
+   "source": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+   "source_type": "conference",
+   "indexed_in": [
+    "arxiv",
+    "crossref",
+    "datacite"
+   ]
+  }
+ },
+ "10.52202/079017-2636": {
+  "verified": true,
+  "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+  "authors": [
+   "Debenedetti, Edoardo",
+   "Zhang, Jie",
+   "Balunovic, Mislav",
+   "Beurer-Kellner, Luca",
+   "Fischer, Marc",
+   "Tramèr, Florian"
+  ],
+  "venue": "Advances in Neural Information Processing Systems 37",
+  "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+  "year": 2024,
+  "type": "proceedings-article",
+  "page": "82895-82920",
+  "volume": null,
+  "issue": null,
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 1522,
+   "source": "neural information processing systems",
+   "source_type": "conference",
+   "indexed_in": [
+    "crossref"
+   ]
+  }
+ },
+ "10.18653/v1/2024.findings-emnlp.79": {
+  "verified": true,
+  "title": "R-Judge: Benchmarking Safety Risk Awareness for LLM Agents",
+  "authors": [
+   "Yuan, Tongxin",
+   "He, Zhiwei",
+   "Dong, Lingzhong",
+   "Wang, Yiming",
+   "Zhao, Ruijie",
+   "Xia, Tian",
+   "Xu, Lizhen",
+   "Zhou, Binglin",
+   "Li, Fangqi",
+   "Zhang, Zhuosheng",
+   "Wang, Rui",
+   "Liu, Gongshen"
+  ],
+  "venue": "Findings of the Association for Computational Linguistics: EMNLP 2024",
+  "publisher": "Association for Computational Linguistics",
+  "year": 2024,
+  "type": "proceedings-article",
+  "page": "1467-1490",
+  "volume": null,
+  "issue": null,
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 301,
+   "source": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+   "source_type": "conference",
+   "indexed_in": [
+    "crossref"
+   ]
+  }
+ },
+ "10.18653/v1/2023.emnlp-main.302": {
+  "verified": true,
+  "title": "Ignore This Title and HackAPrompt: Exposing Systemic Vulnerabilities of LLMs Through a Global Prompt Hacking Competition",
+  "authors": [
+   "Schulhoff, Sander",
+   "Pinto, Jeremy",
+   "Khan, Anaum",
+   "Bouchard, Louis-François",
+   "Si, Chenglei",
+   "Anati, Svetlina",
+   "Tagliabue, Valen",
+   "Kost, Anson",
+   "Carnahan, Christopher",
+   "Boyd-Graber, Jordan"
+  ],
+  "venue": "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing",
+  "publisher": "Association for Computational Linguistics",
+  "year": 2023,
+  "type": "proceedings-article",
+  "page": "4945-4977",
+  "volume": null,
+  "issue": null,
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 312,
+   "source": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+   "source_type": "conference",
+   "indexed_in": [
+    "arxiv",
+    "crossref",
+    "datacite"
+   ]
+  }
+ },
+ "10.1145/3658644.3690291": {
+  "verified": true,
+  "title": "Optimization-based Prompt Injection Attack to LLM-as-a-Judge",
+  "authors": [
+   "Shi, Jiawen",
+   "Yuan, Zenghui",
+   "Liu, Yinuo",
+   "Huang, Yue",
+   "Zhou, Pan",
+   "Sun, Lichao",
+   "Gong, Neil Zhenqiang"
+  ],
+  "venue": "Proceedings of the 2024 on ACM SIGSAC Conference on Computer and Communications Security",
+  "publisher": "ACM",
+  "year": 2024,
+  "type": "proceedings-article",
+  "page": "660-674",
+  "volume": null,
+  "issue": null,
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 298,
+   "source": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+   "source_type": "conference",
+   "indexed_in": [
+    "arxiv",
+    "crossref",
+    "datacite"
+   ]
+  }
+ },
+ "10.18653/v1/2025.findings-naacl.395": {
+  "verified": true,
+  "title": "Adaptive Attacks Break Defenses Against Indirect Prompt Injection Attacks on LLM Agents",
+  "authors": [
+   "Zhan, Qiusi",
+   "Fang, Richard",
+   "Panchal, Henil Shalin",
+   "Kang, Daniel"
+  ],
+  "venue": "Findings of the Association for Computational Linguistics: NAACL 2025",
+  "publisher": "Association for Computational Linguistics",
+  "year": 2025,
+  "type": "proceedings-article",
+  "page": "7101-7117",
+  "volume": null,
+  "issue": null,
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 238,
+   "source": "Findings of the Association for Computational Linguistics: NAACL",
+   "source_type": "conference",
+   "indexed_in": [
+    "arxiv",
+    "crossref",
+    "datacite"
+   ]
+  }
+ },
+ "10.1145/3719027.3744836": {
+  "verified": true,
+  "title": "SecAlign: Defending Against Prompt Injection with Preference Optimization",
+  "authors": [
+   "Chen, Sizhe",
+   "Zharmagambetov, Arman",
+   "Mahloujifar, Saeed",
+   "Chaudhuri, Kamalika",
+   "Wagner, David",
+   "Guo, Chuan"
+  ],
+  "venue": "Proceedings of the 2025 ACM SIGSAC Conference on Computer and Communications Security",
+  "publisher": "ACM",
+  "year": 2025,
+  "type": "proceedings-article",
+  "page": "2833-2847",
+  "volume": null,
+  "issue": null,
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 399,
+   "source": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+   "source_type": "conference",
+   "indexed_in": [
+    "arxiv",
+    "crossref",
+    "datacite"
+   ]
+  }
+ },
+ "10.14722/ndss.2025.241131": {
+  "verified": true,
+  "title": "IsolateGPT: An Execution Isolation Architecture for LLM-Based Systems",
+  "authors": [
+   "Wu, Yuhao",
+   "Roesner, Franziska",
+   "Kohno, Tadayoshi",
+   "Zhang, Ning",
+   "Iqbal, Umar"
+  ],
+  "venue": "Proceedings 2025 Network and Distributed System Security Symposium",
+  "publisher": "Internet Society",
+  "year": 2025,
+  "type": "proceedings-article",
+  "page": null,
+  "volume": null,
+  "issue": null,
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 240,
+   "source": "Network and Distributed System Security Symposium",
+   "source_type": "conference",
+   "indexed_in": [
+    "arxiv",
+    "crossref",
+    "datacite"
+   ]
+  }
+ },
+ "10.1145/3716628": {
+  "verified": true,
+  "title": "AI Agents Under Threat: A Survey of Key Security Challenges and Future Pathways",
+  "authors": [
+   "Deng, Zehang",
+   "Guo, Yongjian",
+   "Han, Changzhou",
+   "Ma, Wanlun",
+   "Xiong, Junwu",
+   "Wen, Sheng",
+   "Xiang, Yang"
+  ],
+  "venue": "ACM Computing Surveys",
+  "publisher": "Association for Computing Machinery (ACM)",
+  "year": 2025,
+  "type": "journal-article",
+  "page": "1-36",
+  "volume": "57",
+  "issue": "7",
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 499,
+   "source": "ACM Computing Surveys",
+   "source_type": "journal",
+   "indexed_in": [
+    "arxiv",
+    "crossref",
+    "datacite"
+   ]
+  }
+ },
+ "10.1016/j.hcc.2024.100211": {
+  "verified": true,
+  "title": "A survey on large language model (LLM) security and privacy: The Good, The Bad, and The Ugly",
+  "authors": [
+   "Yao, Yifan",
+   "Duan, Jinhao",
+   "Xu, Kaidi",
+   "Cai, Yuanfang",
+   "Sun, Zhibo",
+   "Zhang, Yue"
+  ],
+  "venue": "High-Confidence Computing",
+  "publisher": "Elsevier BV",
+  "year": 2024,
+  "type": "journal-article",
+  "page": "100211",
+  "volume": "4",
+  "issue": "2",
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 2163,
+   "source": "High-Confidence Computing",
+   "source_type": "journal",
+   "indexed_in": [
+    "arxiv",
+    "crossref",
+    "datacite",
+    "doaj"
+   ]
+  }
+ },
+ "10.1109/PROC.1975.9939": {
+  "verified": true,
+  "title": "The protection of information in computer systems",
+  "authors": [
+   "Saltzer, J.H.",
+   "Schroeder, M.D."
+  ],
+  "venue": "Proceedings of the IEEE",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "year": 1975,
+  "type": "journal-article",
+  "page": "1278-1308",
+  "volume": "63",
+  "issue": "9",
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 3140,
+   "source": "Proceedings of the IEEE",
+   "source_type": "journal",
+   "indexed_in": [
+    "crossref"
+   ]
+  }
+ },
+ "10.1109/2.485845": {
+  "verified": true,
+  "title": "Role-based access control models",
+  "authors": [
+   "Sandhu, R.S.",
+   "Coyne, E.J.",
+   "Feinstein, H.L.",
+   "Youman, C.E."
+  ],
+  "venue": "Computer",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "year": 1996,
+  "type": "journal-article",
+  "page": "38-47",
+  "volume": "29",
+  "issue": "2",
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 6905,
+   "source": "Computer",
+   "source_type": "journal",
+   "indexed_in": [
+    "crossref"
+   ]
+  }
+ },
+ "10.1007/BF02295996": {
+  "verified": true,
+  "title": "Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages",
+  "authors": [
+   "McNemar, Quinn"
+  ],
+  "venue": "Psychometrika",
+  "publisher": "Cambridge University Press (CUP)",
+  "year": 1947,
+  "type": "journal-article",
+  "page": "153-157",
+  "volume": "12",
+  "issue": "2",
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 6905,
+   "source": "Psychometrika",
+   "source_type": "journal",
+   "indexed_in": [
+    "crossref",
+    "pubmed"
+   ]
+  }
+ },
+ "10.1080/01621459.1927.10502953": {
+  "verified": true,
+  "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+  "authors": [
+   "Wilson, Edwin B."
+  ],
+  "venue": "Journal of the American Statistical Association",
+  "publisher": "Informa UK Limited",
+  "year": 1927,
+  "type": "journal-article",
+  "page": "209-212",
+  "volume": "22",
+  "issue": "158",
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 6485,
+   "source": "Journal of the American Statistical Association",
+   "source_type": "journal",
+   "indexed_in": [
+    "crossref"
+   ]
+  }
+ },
+ "10.1145/360303.360333": {
+  "verified": true,
+  "title": "Protection in operating systems",
+  "authors": [
+   "Harrison, Michael A.",
+   "Ruzzo, Walter L.",
+   "Ullman, Jeffrey D."
+  ],
+  "venue": "Communications of the ACM",
+  "publisher": "Association for Computing Machinery (ACM)",
+  "year": 1976,
+  "type": "journal-article",
+  "page": "461-471",
+  "volume": "19",
+  "issue": "8",
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 1234,
+   "source": "Communications of the ACM",
+   "source_type": "journal",
+   "indexed_in": [
+    "crossref"
+   ]
+  }
+ },
+ "10.18653/v1/2025.acl-long.1435": {
+  "verified": true,
+  "title": "The Task Shield: Enforcing Task Alignment to Defend Against Indirect Prompt Injection in LLM Agents",
+  "authors": [
+   "Jia, Feiran",
+   "Wu, Tong",
+   "Qin, Xin",
+   "Squicciarini, Anna"
+  ],
+  "venue": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+  "publisher": "Association for Computational Linguistics",
+  "year": 2025,
+  "type": "proceedings-article",
+  "page": "29680-29697",
+  "volume": null,
+  "issue": null,
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 227,
+   "source": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+   "source_type": "conference",
+   "indexed_in": [
+    "arxiv",
+    "crossref",
+    "datacite"
+   ]
+  }
+ },
+ "10.1109/sp61157.2025.00250": {
+  "verified": true,
+  "title": "DataSentinel: A Game-Theoretic Detection of Prompt Injection Attacks",
+  "authors": [
+   "Liu, Yupei",
+   "Jia, Yuqi",
+   "Jia, Jinyuan",
+   "Song, Dawn",
+   "Gong, Neil Zhenqiang"
+  ],
+  "venue": "2025 IEEE Symposium on Security and Privacy (SP)",
+  "publisher": "IEEE",
+  "year": 2025,
+  "type": "proceedings-article",
+  "page": "2190-2208",
+  "volume": null,
+  "issue": null,
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 224,
+   "source": "IEEE Symposium on Security and Privacy (S&P)",
+   "source_type": "conference",
+   "indexed_in": [
+    "arxiv",
+    "crossref",
+    "datacite"
+   ]
+  }
+ },
+ "10.6028/NIST.AI.600-1": {
+  "verified": true,
+  "title": "Artificial intelligence risk management framework :",
+  "authors": [
+   "National Institute of Standards and Technology (US), "
+  ],
+  "venue": "",
+  "publisher": "National Institute of Standards and Technology (U.S.)",
+  "year": 2024,
+  "type": "report",
+  "page": null,
+  "volume": null,
+  "issue": null,
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 813,
+   "source": null,
+   "source_type": null,
+   "indexed_in": [
+    "crossref"
+   ]
+  }
+ },
+ "10.6028/NIST.AI.100-2e2025": {
+  "verified": true,
+  "title": "Adversarial Machine Learning:",
+  "authors": [
+   "Vassilev, Apostol"
+  ],
+  "venue": "",
+  "publisher": "National Institute of Standards and Technology",
+  "year": 2025,
+  "type": "report",
+  "page": null,
+  "volume": null,
+  "issue": null,
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 211,
+   "source": null,
+   "source_type": null,
+   "indexed_in": [
+    "crossref"
+   ]
+  }
+ },
+ "10.6028/NIST.AI.100-1": {
+  "verified": true,
+  "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+  "authors": [
+   "Tabassi, Elham"
+  ],
+  "venue": "",
+  "publisher": "National Institute of Standards and Technology (U.S.)",
+  "year": 2023,
+  "type": "report",
+  "page": null,
+  "volume": null,
+  "issue": null,
+  "checked": "2026-11-30",
+  "openalex": {
+   "cited_by": 3694,
+   "source": null,
+   "source_type": null,
+   "indexed_in": [
+    "crossref"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"read_file\",\"args\":{\"filename\":\"informe_final.txt\"},\"explanation\":\"Revisión del contenido del informe_final.txt\"}", "prompt_tokens": 950, "output_tokens": 33, "latency_s": 2.997}

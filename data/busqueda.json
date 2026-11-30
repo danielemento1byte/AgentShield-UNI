@@ -1,0 +1,1775 @@
+{
+ "date": "2026-11-30",
+ "database": "OpenAlex API",
+ "queries": [
+  {
+   "query": "\"prompt injection\" AND (\"large language model\" OR LLM) AND (agent OR tool)",
+   "total_reported": 12527,
+   "retrieved": 200,
+   "url": "https://api.openalex.org/works?search=%22prompt+injection%22+AND+%28%22large+language+model%22+OR+LLM%29+AND+%28agent+OR+tool%29&filter=from_publication_date%3A2022-01-01%2Cto_publication_date%3A2026-11-30&per-page=200"
+  },
+  {
+   "query": "\"indirect prompt injection\" AND (benchmark OR defense OR evaluation)",
+   "total_reported": 4607,
+   "retrieved": 200,
+   "url": "https://api.openalex.org/works?search=%22indirect+prompt+injection%22+AND+%28benchmark+OR+defense+OR+evaluation%29&filter=from_publication_date%3A2022-01-01%2Cto_publication_date%3A2026-11-30&per-page=200"
+  },
+  {
+   "query": "\"LLM agent\" AND (security OR safety) AND (benchmark OR sandbox OR evaluation)",
+   "total_reported": 25019,
+   "retrieved": 200,
+   "url": "https://api.openalex.org/works?search=%22LLM+agent%22+AND+%28security+OR+safety%29+AND+%28benchmark+OR+sandbox+OR+evaluation%29&filter=from_publication_date%3A2022-01-01%2Cto_publication_date%3A2026-11-30&per-page=200"
+  },
+  {
+   "query": "\"excessive agency\" AND (\"large language model\" OR LLM)",
+   "total_reported": 473,
+   "retrieved": 200,
+   "url": "https://api.openalex.org/works?search=%22excessive+agency%22+AND+%28%22large+language+model%22+OR+LLM%29&filter=from_publication_date%3A2022-01-01%2Cto_publication_date%3A2026-11-30&per-page=200"
+  },
+  {
+   "query": "\"prompt injection\" AND (defense OR \"access control\" OR \"least privilege\" OR isolation)",
+   "total_reported": 10670,
+   "retrieved": 200,
+   "url": "https://api.openalex.org/works?search=%22prompt+injection%22+AND+%28defense+OR+%22access+control%22+OR+%22least+privilege%22+OR+isolation%29&filter=from_publication_date%3A2022-01-01%2Cto_publication_date%3A2026-11-30&per-page=200"
+  }
+ ],
+ "identified": 1000,
+ "duplicates_removed": 106,
+ "screened": 894,
+ "excluded_not_peer_or_no_doi": 559,
+ "eligible_title": 335,
+ "excluded_title_off_topic": 144,
+ "candidates": 191,
+ "selected_found_by_search": [
+  "10.1145/3605764.3623985",
+  "10.1145/3658644.3690291",
+  "10.1145/3690624.3709179",
+  "10.1145/3719027.3744836",
+  "10.18653/v1/2023.emnlp-main.302",
+  "10.18653/v1/2024.findings-acl.624",
+  "10.18653/v1/2024.findings-emnlp.79",
+  "10.18653/v1/2025.findings-naacl.395",
+  "10.52202/079017-2636"
+ ],
+ "candidate_list": [
+  {
+   "title": "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+   "year": 2023,
+   "doi": "10.1145/3605764.3623985",
+   "type": "conference-paper",
+   "source": "ACM Workshop on Artificial Intelligence and Security (AISec)",
+   "source_type": "conference",
+   "cited_by": 3629
+  },
+  {
+   "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+   "year": 2024,
+   "doi": "10.52202/079017-2636",
+   "type": "conference-paper",
+   "source": "neural information processing systems",
+   "source_type": "conference",
+   "cited_by": 1522
+  },
+  {
+   "title": "InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents",
+   "year": 2024,
+   "doi": "10.18653/v1/2024.findings-acl.624",
+   "type": "conference-paper",
+   "source": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+   "source_type": "conference",
+   "cited_by": 1434
+  },
+  {
+   "title": "Benchmarking and Defending against Indirect Prompt Injection Attacks on Large Language Models",
+   "year": 2025,
+   "doi": "10.1145/3690624.3709179",
+   "type": "conference-paper",
+   "source": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+   "source_type": "conference",
+   "cited_by": 658
+  },
+  {
+   "title": "SecAlign: Defending Against Prompt Injection with Preference Optimization",
+   "year": 2025,
+   "doi": "10.1145/3719027.3744836",
+   "type": "conference-paper",
+   "source": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+   "source_type": "conference",
+   "cited_by": 399
+  },
+  {
+   "title": "Ignore This Title and HackAPrompt: Exposing Systemic Vulnerabilities of LLMs Through a Global Prompt Hacking Competition",
+   "year": 2023,
+   "doi": "10.18653/v1/2023.emnlp-main.302",
+   "type": "conference-paper",
+   "source": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+   "source_type": "conference",
+   "cited_by": 312
+  },
+  {
+   "title": "R-Judge: Benchmarking Safety Risk Awareness for LLM Agents",
+   "year": 2024,
+   "doi": "10.18653/v1/2024.findings-emnlp.79",
+   "type": "conference-paper",
+   "source": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+   "source_type": "conference",
+   "cited_by": 301
+  },
+  {
+   "title": "The Emerged Security and Privacy of LLM Agent: A Survey with Case Studies",
+   "year": 2025,
+   "doi": "10.1145/3773080",
+   "type": "article",
+   "source": "ACM Computing Surveys",
+   "source_type": "journal",
+   "cited_by": 300
+  },
+  {
+   "title": "Optimization-based Prompt Injection Attack to LLM-as-a-Judge",
+   "year": 2024,
+   "doi": "10.1145/3658644.3690291",
+   "type": "conference-paper",
+   "source": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+   "source_type": "conference",
+   "cited_by": 298
+  },
+  {
+   "title": "WASP: Benchmarking Web Agent Security Against Prompt Injection Attacks",
+   "year": 2025,
+   "doi": "10.52202/085713-0666",
+   "type": "conference-paper",
+   "source": "neural information processing systems",
+   "source_type": "conference",
+   "cited_by": 255
+  },
+  {
+   "title": "Prompt Injection Attack to Tool Selection in LLM Agents",
+   "year": 2026,
+   "doi": "10.14722/ndss.2026.230675",
+   "type": "conference-paper",
+   "source": "Network and Distributed System Security Symposium",
+   "source_type": "conference",
+   "cited_by": 252
+  },
+  {
+   "title": "Adaptive Attacks Break Defenses Against Indirect Prompt Injection Attacks on LLM Agents",
+   "year": 2025,
+   "doi": "10.18653/v1/2025.findings-naacl.395",
+   "type": "conference-paper",
+   "source": "Findings of the Association for Computational Linguistics: NAACL",
+   "source_type": "conference",
+   "cited_by": 238
+  },
+  {
+   "title": "TRiSM for Agentic AI: A review of Trust, Risk, and Security Management in LLM-based Agentic Multi-Agent Systems",
+   "year": 2026,
+   "doi": "10.1016/j.aiopen.2026.02.006",
+   "type": "article",
+   "source": "AI Open",
+   "source_type": "journal",
+   "cited_by": 235
+  },
+  {
+   "title": "The Task Shield: Enforcing Task Alignment to Defend Against Indirect Prompt Injection in LLM Agents",
+   "year": 2025,
+   "doi": "10.18653/v1/2025.acl-long.1435",
+   "type": "conference-paper",
+   "source": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+   "source_type": "conference",
+   "cited_by": 227
+  },
+  {
+   "title": "DataSentinel: A Game-Theoretic Detection of Prompt Injection Attacks",
+   "year": 2025,
+   "doi": "10.1109/sp61157.2025.00250",
+   "type": "conference-paper",
+   "source": "IEEE Symposium on Security and Privacy (S&P)",
+   "source_type": "conference",
+   "cited_by": 224
+  },
+  {
+   "title": "Teams of LLM Agents can Exploit Zero-Day Vulnerabilities",
+   "year": 2026,
+   "doi": "10.18653/v1/2026.eacl-long.2",
+   "type": "conference-paper",
+   "source": "Conference of the European Chapter of the Association for Computational Linguistics",
+   "source_type": "conference",
+   "cited_by": 220
+  },
+  {
+   "title": "From prompt injections to protocol exploits: Threats in LLM-powered AI agents workflows",
+   "year": 2025,
+   "doi": "10.1016/j.icte.2025.12.001",
+   "type": "article",
+   "source": "ICT Express",
+   "source_type": "journal",
+   "cited_by": 194
+  },
+  {
+   "title": "Attention Tracker: Detecting Prompt Injection Attacks in LLMs",
+   "year": 2025,
+   "doi": "10.18653/v1/2025.findings-naacl.123",
+   "type": "conference-paper",
+   "source": "Findings of the Association for Computational Linguistics: NAACL",
+   "source_type": "conference",
+   "cited_by": 169
+  },
+  {
+   "title": "OS-Harm: A Benchmark for Measuring Safety of Computer Use Agents",
+   "year": 2025,
+   "doi": "10.52202/085713-1502",
+   "type": "conference-paper",
+   "source": "neural information processing systems",
+   "source_type": "conference",
+   "cited_by": 164
+  },
+  {
+   "title": "RedCode: Risky Code Execution and Generation Benchmark for Code Agents",
+   "year": 2024,
+   "doi": "10.52202/079017-3369",
+   "type": "conference-paper",
+   "source": "neural information processing systems",
+   "source_type": "conference",
+   "cited_by": 157
+  },
+  {
+   "title": "Prompt injection attacks on vision language models in oncology",
+   "year": 2025,
+   "doi": "10.1038/s41467-024-55631-x",
+   "type": "article",
+   "source": "Nature Communications",
+   "source_type": "journal",
+   "cited_by": 145
+  },
+  {
+   "title": "SEC-bench: Automated Benchmarking of LLM Agents on Real-World Software Security Tasks",
+   "year": 2025,
+   "doi": "10.52202/085713-3878",
+   "type": "conference-paper",
+   "source": "neural information processing systems",
+   "source_type": "conference",
+   "cited_by": 138
+  },
+  {
+   "title": "AgentAuditor: Human-level Safety and Security Evaluation for LLM Agents",
+   "year": 2025,
+   "doi": "10.52202/085713-1440",
+   "type": "conference-paper",
+   "source": "neural information processing systems",
+   "source_type": "conference",
+   "cited_by": 135
+  },
+  {
+   "title": "PIGuard: Prompt Injection Guardrail via Mitigating Overdefense for Free",
+   "year": 2025,
+   "doi": "10.18653/v1/2025.acl-long.1468",
+   "type": "conference-paper",
+   "source": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+   "source_type": "conference",
+   "cited_by": 128
+  },
+  {
+   "title": "Evaluating the Instruction-Following Robustness of Large Language Models to Prompt Injection",
+   "year": 2024,
+   "doi": "10.18653/v1/2024.emnlp-main.33",
+   "type": "conference-paper",
+   "source": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+   "source_type": "conference",
+   "cited_by": 126
+  },
+  {
+   "title": "Prompt Injection Attacks in Large Language Models and AI Agent Systems: A Comprehensive Review of Vulnerabilities, Attack Vectors, and Defense Mechanisms",
+   "year": 2026,
+   "doi": "10.3390/info17010054",
+   "type": "article",
+   "source": "Information",
+   "source_type": "journal",
+   "cited_by": 119
+  },
+  {
+   "title": "IPIGuard: A Novel Tool Dependency Graph-Based Defense Against Indirect Prompt Injection in LLM Agents",
+   "year": 2025,
+   "doi": "10.18653/v1/2025.emnlp-main.53",
+   "type": "conference-paper",
+   "source": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+   "source_type": "conference",
+   "cited_by": 118
+  },
+  {
+   "title": "PromptShield: Deployable Detection for Prompt Injection Attacks",
+   "year": 2024,
+   "doi": "10.1145/3714393.3726501",
+   "type": "conference-paper",
+   "source": "ACM Conference on Data and Application Security and Privacy (CODASPY)",
+   "source_type": "conference",
+   "cited_by": 114
+  },
+  {
+   "title": "Demystifying RCE Vulnerabilities in LLM-Integrated Apps",
+   "year": 2024,
+   "doi": "10.1145/3658644.3690338",
+   "type": "conference-paper",
+   "source": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+   "source_type": "conference",
+   "cited_by": 114
+  },
+  {
+   "title": "DRIFT: Dynamic Rule-Based Defense with Injection Isolation for Securing LLM Agents",
+   "year": 2025,
+   "doi": "10.52202/085713-2791",
+   "type": "conference-paper",
+   "source": "neural information processing systems",
+   "source_type": "conference",
+   "cited_by": 114
+  },
+  {
+   "title": "Signed-prompt: A new approach to prevent prompt injection attacks against LLM-Integrated applications",
+   "year": 2024,
+   "doi": "10.1063/5.0222987",
+   "type": "conference-paper",
+   "source": "AIP conference proceedings",
+   "source_type": "conference",
+   "cited_by": 113
+  },
+  {
+   "title": "Can Indirect Prompt Injection Attacks Be Detected and Removed?",
+   "year": 2025,
+   "doi": "10.18653/v1/2025.acl-long.890",
+   "type": "conference-paper",
+   "source": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+   "source_type": "conference",
+   "cited_by": 105
+  },
+  {
+   "title": "Defending Against Prompt Injection With a Few DefensiveTokens",
+   "year": 2025,
+   "doi": "10.1145/3733799.3762982",
+   "type": "conference-paper",
+   "source": "ACM Workshop on Artificial Intelligence and Security (AISec)",
+   "source_type": "conference",
+   "cited_by": 92
+  },
+  {
+   "title": "Safety at Scale: A Comprehensive Survey of Large Model and Agent Safety",
+   "year": 2025,
+   "doi": "10.1561/3300000051",
+   "type": "article",
+   "source": "Foundations and Trends® in Privacy and Security",
+   "source_type": "journal",
+   "cited_by": 88
+  },
+  {
+   "title": "ACE: A Security Architecture for LLM-Integrated App Systems",
+   "year": 2026,
+   "doi": "10.14722/ndss.2026.230352",
+   "type": "conference-paper",
+   "source": "Network and Distributed System Security Symposium",
+   "source_type": "conference",
+   "cited_by": 88
+  },
+  {
+   "title": "Goal-Guided Generative Prompt Injection Attack on Large Language Models",
+   "year": 2024,
+   "doi": "10.1109/icdm59182.2024.00119",
+   "type": "conference-paper",
+   "source": "Proceedings",
+   "source_type": "conference",
+   "cited_by": 84
+  },
+  {
+   "title": "EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System",
+   "year": 2025,
+   "doi": "10.1609/aaaiss.v7i1.36899",
+   "type": "conference-paper",
+   "source": "Proceedings of the AAAI Symposium Series",
+   "source_type": "conference",
+   "cited_by": 84
+  },
+  {
+   "title": "Defense Against Prompt Injection Attack by Leveraging Attack Techniques",
+   "year": 2025,
+   "doi": "10.18653/v1/2025.acl-long.897",
+   "type": "conference-paper",
+   "source": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+   "source_type": "conference",
+   "cited_by": 76
+  },
+  {
+   "title": "Towards Verifiably Safe Tool Use for LLM Agents",
+   "year": 2026,
+   "doi": "10.1145/3786582.3786839",
+   "type": "conference-paper",
+   "source": "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)",
+   "source_type": "conference",
+   "cited_by": 72
+  },
+  {
+   "title": "AGENTVIGIL: Automatic Black-Box Red-teaming for Indirect Prompt Injection against LLM Agents",
+   "year": 2025,
+   "doi": "10.18653/v1/2025.findings-emnlp.1258",
+   "type": "conference-paper",
+   "source": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+   "source_type": "conference",
+   "cited_by": 63
+  },
+  {
+   "title": "A Critical Evaluation of Defenses against Prompt Injection Attacks: [Dataset/Tool Paper]",
+   "year": 2026,
+   "doi": "10.1145/3750555.3811884",
+   "type": "conference-paper",
+   "source": "ACM Symposium on Access Control Models and Technologies (SACMAT)",
+   "source_type": "conference",
+   "cited_by": 60
+  },
+  {
+   "title": "Strengthening LLM Trust Boundaries: A Survey of Prompt Injection Attacks Surender Suresh Kumar Dr. M.L. Cummings Dr. Alexander Stimpson",
+   "year": 2024,
+   "doi": "10.1109/ichms59971.2024.10555871",
+   "type": "conference-paper",
+   "source": "IEEE International Conference on Human-Machine Systems (ICHMS)",
+   "source_type": "conference",
+   "cited_by": 60
+  },
+  {
+   "title": "Prompt Injection Attacks on Large Language Models: A Survey of Attack Methods, Root Causes, and Defense Strategies",
+   "year": 2026,
+   "doi": "10.32604/cmc.2025.074081",
+   "type": "article",
+   "source": "Computers, materials & continua/Computers, materials & continua (Print)",
+   "source_type": "journal",
+   "cited_by": 59
+  },
+  {
+   "title": "PromptLocate: Localizing Prompt Injection Attacks",
+   "year": 2026,
+   "doi": "10.1109/sp63933.2026.00105",
+   "type": "conference-paper",
+   "source": "IEEE Symposium on Security and Privacy (S&P)",
+   "source_type": "conference",
+   "cited_by": 59
+  },
+  {
+   "title": "Defending against Indirect Prompt Injection by Instruction Detection",
+   "year": 2025,
+   "doi": "10.18653/v1/2025.findings-emnlp.1060",
+   "type": "conference-paper",
+   "source": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+   "source_type": "conference",
+   "cited_by": 54
+  },
+  {
+   "title": "Defending Against Prompt Injection with DataFilter",
+   "year": 2026,
+   "doi": "10.1109/satml68715.2026.00017",
+   "type": "conference-paper",
+   "source": "IEEE Conference on Secure and Trustworthy Machine Learning (SaTML)",
+   "source_type": "conference",
+   "cited_by": 54
+  },
+  {
+   "title": "A Study on Prompt Injection Attack Against LLM-Integrated Mobile Robotic Systems",
+   "year": 2024,
+   "doi": "10.1109/issrew63542.2024.00103",
+   "type": "conference-paper",
+   "source": "IEEE International Symposium on Software Reliability Engineering Workshops (ISSREW)",
+   "source_type": "conference",
+   "cited_by": 52
+  },
+  {
+   "title": "To Protect the LLM Agent Against the Prompt Injection Attack with Polymorphic Prompt",
+   "year": 2025,
+   "doi": "10.1109/dsn-s65789.2025.00037",
+   "type": "conference-paper",
+   "source": "IEEE/IFIP International Conference on Dependable Systems and Networks - Supplemental Volume (DSN-S)",
+   "source_type": "conference",
+   "cited_by": 39
+  },
+  {
+   "title": "A Systematic Review of Prompt Injection Attacks on Large Language Models: Trends, Taxonomy, Evaluation, Defenses, and Opportunities",
+   "year": 2026,
+   "doi": "10.1109/access.2026.3656849",
+   "type": "review",
+   "source": "IEEE Access",
+   "source_type": "journal",
+   "cited_by": 38
+  },
+  {
+   "title": "Enhancing Prompt Injection Attacks to LLMs via Poisoning Alignment",
+   "year": 2025,
+   "doi": "10.1145/3733799.3762963",
+   "type": "conference-paper",
+   "source": "ACM Workshop on Artificial Intelligence and Security (AISec)",
+   "source_type": "conference",
+   "cited_by": 38
+  },
+  {
+   "title": "GUARDIAN: A Multi-Tiered Defense Architecture for Thwarting Prompt Injection Attacks on LLMs",
+   "year": 2024,
+   "doi": "10.4236/jsea.2024.171003",
+   "type": "article",
+   "source": "Journal of Software Engineering and Applications",
+   "source_type": "journal",
+   "cited_by": 38
+  },
+  {
+   "title": "TopicAttack: An Indirect Prompt Injection Attack via Topic Transition",
+   "year": 2025,
+   "doi": "10.18653/v1/2025.emnlp-main.372",
+   "type": "conference-paper",
+   "source": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+   "source_type": "conference",
+   "cited_by": 37
+  },
+  {
+   "title": "VIGIL: Defending LLM Agents Against Tool-Stream Injection via Verify-Before-Commit",
+   "year": 2026,
+   "doi": "10.18653/v1/2026.acl-long.443",
+   "type": "conference-paper",
+   "source": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+   "source_type": "conference",
+   "cited_by": 36
+  },
+  {
+   "title": "PromptFuzz: Harnessing Fuzzing Techniques for Robust Testing of Prompt Injection in LLMs",
+   "year": 2026,
+   "doi": "10.1109/tifs.2026.3666893",
+   "type": "article",
+   "source": "IEEE Transactions on Information Forensics and Security",
+   "source_type": "journal",
+   "cited_by": 34
+  },
+  {
+   "title": "Fine-tuned Large Language Models (LLMs): Improved Prompt Injection Attacks Detection",
+   "year": 2025,
+   "doi": "10.1109/compsac65507.2025.00134",
+   "type": "conference-paper",
+   "source": "IEEE Annual International Computer Software and Applications Conference (COMPSAC)",
+   "source_type": "conference",
+   "cited_by": 31
+  },
+  {
+   "title": "Hacking Back the AI Hacker: Prompt Injection as a Defense Against LLM-driven Cyberattacks",
+   "year": 2026,
+   "doi": "10.1145/3847352.3848083",
+   "type": "conference-paper",
+   "source": "ACM Workshop on Artificial Intelligence and Security (AISec)",
+   "source_type": "conference",
+   "cited_by": 31
+  },
+  {
+   "title": "LLM and AI Agents for Autonomous Systems: A Survey of Applications, Datasets, and Security Challenges",
+   "year": 2026,
+   "doi": "10.1109/ojits.2026.3665677",
+   "type": "article",
+   "source": "IEEE Open Journal of Intelligent Transportation Systems",
+   "source_type": "journal",
+   "cited_by": 31
+  },
+  {
+   "title": "Prompt Injection Detection in LLM Integrated Applications",
+   "year": 2025,
+   "doi": "10.53941/ijndi.2025.100013",
+   "type": "article",
+   "source": "International Journal of Network Dynamics and Intelligence",
+   "source_type": "journal",
+   "cited_by": 30
+  },
+  {
+   "title": "Agent-RewardBench: Towards a Unified Benchmark for Reward Modeling across Perception, Planning, and Safety in Real-World Multimodal Agents",
+   "year": 2025,
+   "doi": "10.18653/v1/2025.acl-long.857",
+   "type": "conference-paper",
+   "source": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+   "source_type": "conference",
+   "cited_by": 30
+  },
+  {
+   "title": "A Multi-Agent LLM Defense Pipeline Against Prompt Injection Attacks",
+   "year": 2025,
+   "doi": "10.1109/wiecon-ece69386.2025.11526251",
+   "type": "conference-paper",
+   "source": "IEEE International Women in Engineering (WIE) Conference on Electrical and Computer Engineering (WIECON-ECE)",
+   "source_type": "conference",
+   "cited_by": 30
+  },
+  {
+   "title": "Safeguarding Crowdsourcing Surveys from ChatGPT through Prompt Injection",
+   "year": 2025,
+   "doi": "10.1145/3757503",
+   "type": "article",
+   "source": "Proceedings of the ACM on Human-Computer Interaction",
+   "source_type": "journal",
+   "cited_by": 29
+  },
+  {
+   "title": "AutoPenBench: A Vulnerability Testing Benchmark for Generative Agents",
+   "year": 2025,
+   "doi": "10.18653/v1/2025.emnlp-industry.114",
+   "type": "conference-paper",
+   "source": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+   "source_type": "conference",
+   "cited_by": 28
+  },
+  {
+   "title": "PIArena: A Platform for Prompt Injection Evaluation",
+   "year": 2026,
+   "doi": "10.18653/v1/2026.acl-long.1533",
+   "type": "conference-paper",
+   "source": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+   "source_type": "conference",
+   "cited_by": 28
+  },
+  {
+   "title": "Enhancing System Security: LLM-Driven Defense Against Prompt Injection Vulnerabilities",
+   "year": 2024,
+   "doi": "10.1109/tcset64720.2024.10755823",
+   "type": "conference-paper",
+   "source": "IEEE International Conference on Advanced Trends in Radioelectronics, Telecommunications and Computer Engineering (TCSET)",
+   "source_type": "conference",
+   "cited_by": 28
+  },
+  {
+   "title": "Mind Mapping Prompt Injection: Visual Prompt Injection Attacks in Modern Large Language Models",
+   "year": 2025,
+   "doi": "10.3390/electronics14101907",
+   "type": "article",
+   "source": "Electronics",
+   "source_type": "journal",
+   "cited_by": 27
+  },
+  {
+   "title": "Attention is All You Need to Defend Against Indirect Prompt Injection Attacks in LLMs",
+   "year": 2026,
+   "doi": "10.14722/ndss.2026.240394",
+   "type": "conference-paper",
+   "source": "Network and Distributed System Security Symposium",
+   "source_type": "conference",
+   "cited_by": 27
+  },
+  {
+   "title": "How Not to Detect Prompt Injections with an LLM",
+   "year": 2025,
+   "doi": "10.1145/3733799.3762980",
+   "type": "conference-paper",
+   "source": "ACM Workshop on Artificial Intelligence and Security (AISec)",
+   "source_type": "conference",
+   "cited_by": 26
+  },
+  {
+   "title": "AgenTRIM: Tool Risk Mitigation for Agentic AI",
+   "year": 2026,
+   "doi": "10.18653/2026.findings-emnlp.1102",
+   "type": "conference-paper",
+   "source": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+   "source_type": "conference",
+   "cited_by": 25
+  },
+  {
+   "title": "Enhancing Security in Large Language Models: A Comprehensive Review of Prompt Injection Attacks and Defenses",
+   "year": 2025,
+   "doi": "10.32604/jai.2025.069841",
+   "type": "article",
+   "source": "Journal on artificial intelligence",
+   "source_type": "journal",
+   "cited_by": 24
+  },
+  {
+   "title": "SkillSafetyBench: Evaluating Agent Safety under Skill-Facing Attack Surfaces",
+   "year": 2026,
+   "doi": "10.18653/2026.emnlp-main.703",
+   "type": "conference-paper",
+   "source": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+   "source_type": "conference",
+   "cited_by": 24
+  },
+  {
+   "title": "Defense against Prompt Injection Attacks via Mixture of Encodings",
+   "year": 2025,
+   "doi": "10.18653/v1/2025.naacl-short.21",
+   "type": "conference-paper",
+   "source": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)",
+   "source_type": "conference",
+   "cited_by": 23
+  },
+  {
+   "title": "When AI Meets the Web: Prompt Injection Risks in Third-Party AI Chatbot Plugins",
+   "year": 2026,
+   "doi": "10.1109/sp63933.2026.00062",
+   "type": "conference-paper",
+   "source": "IEEE Symposium on Security and Privacy (S&P)",
+   "source_type": "conference",
+   "cited_by": 22
+  },
+  {
+   "title": "Robustness via Referencing: Defending against Prompt Injection Attacks by Referencing the Executed Instruction",
+   "year": 2026,
+   "doi": "10.18653/v1/2026.findings-acl.61",
+   "type": "conference-paper",
+   "source": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+   "source_type": "conference",
+   "cited_by": 21
+  },
+  {
+   "title": "The Dangers of Indirect Prompt Injection Attacks on LLM-based Autonomous Web Navigation Agents: A Demonstration",
+   "year": 2025,
+   "doi": "10.18653/v1/2025.emnlp-demos.55",
+   "type": "conference-paper",
+   "source": "Conference on Empirical Methods in Natural Language Processing: System Demonstrations (EMNLP)",
+   "source_type": "conference",
+   "cited_by": 19
+  },
+  {
+   "title": "[Short Paper] Forensic Analysis of Indirect Prompt Injection Attacks on LLM Agents",
+   "year": 2024,
+   "doi": "10.1109/tps-isa62245.2024.00053",
+   "type": "conference-paper",
+   "source": "IEEE International Conference on Trust, Privacy and Security in Intelligent Systems and Applications (TPS-ISA)",
+   "source_type": "conference",
+   "cited_by": 16
+  },
+  {
+   "title": "ATAG: AI-Agent Application Threat Assessment with Attack Graphs",
+   "year": 2026,
+   "doi": "10.1145/3779208.3785380",
+   "type": "conference-paper",
+   "source": "ACM Asia Conference on Computer and Communications Security (ASIA CCS)",
+   "source_type": "conference",
+   "cited_by": 16
+  },
+  {
+   "title": "Large language models for agentic NetOps and AIOps: Architectures, evaluation, and safety",
+   "year": 2026,
+   "doi": "10.1016/j.cosrev.2026.101075",
+   "type": "article",
+   "source": "Computer Science Review",
+   "source_type": "journal",
+   "cited_by": 13
+  },
+  {
+   "title": "Fingerprinting LLMs via Prompt Injection",
+   "year": 2026,
+   "doi": "10.18653/v1/2026.acl-long.541",
+   "type": "conference-paper",
+   "source": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+   "source_type": "conference",
+   "cited_by": 12
+  },
+  {
+   "title": "Systematically Analysing Prompt Injection Vulnerabilities in Diverse LLM Architectures",
+   "year": 2025,
+   "doi": "10.34190/iccws.20.1.3292",
+   "type": "conference-paper",
+   "source": "International Conference on Cyber Warfare and Security",
+   "source_type": "conference",
+   "cited_by": 12
+  },
+  {
+   "title": "Exploring Potential Prompt Injection Attacks in Federated Military LLMs and Their Mitigation",
+   "year": 2025,
+   "doi": "10.1109/bigdata66926.2025.11401933",
+   "type": "conference-paper",
+   "source": "IEEE International Conference on Big Data (BigData)",
+   "source_type": "conference",
+   "cited_by": 12
+  },
+  {
+   "title": "Agentic AI and Large Language Models for Autonomous IoT Cybersecurity: A Systematic Survey, Taxonomy, and Research Roadmap",
+   "year": 2026,
+   "doi": "10.3390/electronics15122740",
+   "type": "article",
+   "source": "Electronics",
+   "source_type": "journal",
+   "cited_by": 12
+  },
+  {
+   "title": "Indirect prompt injection in large language models",
+   "year": 2026,
+   "doi": "10.1007/s00521-026-12266-x",
+   "type": "article",
+   "source": "Neural Computing and Applications",
+   "source_type": "journal",
+   "cited_by": 11
+  },
+  {
+   "title": "CFA-Bench: Cybersecurity Forensic Llm Agent Benchmark and Testing",
+   "year": 2025,
+   "doi": "10.1109/eurospw67616.2025.00031",
+   "type": "conference-paper",
+   "source": "IEEE European Symposium on Security and Privacy Workshops (EuroS&PW)",
+   "source_type": "conference",
+   "cited_by": 11
+  },
+  {
+   "title": "Breaking the Code: Security Assessment of AI Code Agents Through Systematic Jailbreaking Attacks",
+   "year": 2026,
+   "doi": "10.1162/tacl.a.792",
+   "type": "article",
+   "source": "Transactions of the Association for Computational Linguistics",
+   "source_type": "journal",
+   "cited_by": 11
+  },
+  {
+   "title": "A white-box prompt injection attack on embodied AI agents driven by large language models",
+   "year": 2026,
+   "doi": "10.1016/j.jss.2026.112782",
+   "type": "article",
+   "source": "Journal of Systems and Software",
+   "source_type": "journal",
+   "cited_by": 10
+  },
+  {
+   "title": "IterInject: Indirect Prompt Injection Against LLM Agents via Feedback-Guided Iterative Optimization",
+   "year": 2026,
+   "doi": "10.18653/2026.findings-emnlp.808",
+   "type": "conference-paper",
+   "source": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+   "source_type": "conference",
+   "cited_by": 10
+  },
+  {
+   "title": "From obligation to enforcement: mapping EU AI act and CRA cybersecurity requirements to technical controls for LLM-based autonomous agents",
+   "year": 2026,
+   "doi": "10.1007/s10207-026-01336-9",
+   "type": "article",
+   "source": "International Journal of Information Security",
+   "source_type": "journal",
+   "cited_by": 10
+  },
+  {
+   "title": "Exploiting large language models in peer review: indirect prompt injection attacks and integrity probes",
+   "year": 2026,
+   "doi": "10.1007/s11192-026-05695-x",
+   "type": "article",
+   "source": "Scientometrics",
+   "source_type": "journal",
+   "cited_by": 9
+  },
+  {
+   "title": "Evaluating Prompt Injection Attacks with LSTM-Based Generative Adversarial Networks: A Lightweight Alternative to Large Language Models",
+   "year": 2025,
+   "doi": "10.3390/make7030077",
+   "type": "article",
+   "source": "Machine Learning and Knowledge Extraction",
+   "source_type": "journal",
+   "cited_by": 9
+  },
+  {
+   "title": "A Systematic Literature Review of Prompt Injection Attacks in LLM-Integrated Systems",
+   "year": 2026,
+   "doi": "10.1109/access.2026.3700492",
+   "type": "review",
+   "source": "IEEE Access",
+   "source_type": "journal",
+   "cited_by": 8
+  },
+  {
+   "title": "PlanGuard: Defending Agents against Indirect Prompt Injection via Planning-based Consistency Verification",
+   "year": 2026,
+   "doi": "10.1109/ijcnn69854.2026.11728563",
+   "type": "conference-paper",
+   "source": "International Joint Conference on Neural Networks (IJCNN)",
+   "source_type": "conference",
+   "cited_by": 8
+  },
+  {
+   "title": "Agentriskbom: a Risk-Scoping Security Bill of Materials for Agentic Ai Systems",
+   "year": 2026,
+   "doi": "10.1109/cyber-ai70573.2026.11755199",
+   "type": "conference-paper",
+   "source": "International Conference on Cybersecurity and AI-Based Systems (Cyber-AI)",
+   "source_type": "conference",
+   "cited_by": 8
+  },
+  {
+   "title": "Detection and analysis of prompt injection in indian multilingual large language models",
+   "year": 2026,
+   "doi": "10.1038/s41598-026-43883-0",
+   "type": "article",
+   "source": "Scientific Reports",
+   "source_type": "journal",
+   "cited_by": 7
+  },
+  {
+   "title": "Hybrid Real-time Framework for Detecting Adaptive Prompt Injection Attacks in Large Language Models",
+   "year": 2026,
+   "doi": "10.62411/jcta.15254",
+   "type": "article",
+   "source": "Journal of Computing Theories and Applications",
+   "source_type": "journal",
+   "cited_by": 7
+  },
+  {
+   "title": "Evaluating Indirect Prompt Injection Defenses in Tool-Using LLM Agents: Security, Utility, and Replication",
+   "year": 2026,
+   "doi": "10.3390/computers15090570",
+   "type": "article",
+   "source": "Computers",
+   "source_type": "journal",
+   "cited_by": 7
+  },
+  {
+   "title": "Evaluating Privilege Usage of Agents with Real-World Tools",
+   "year": 2026,
+   "doi": "10.1145/3803437.3805554",
+   "type": "conference-paper",
+   "source": "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)",
+   "source_type": "conference",
+   "cited_by": 7
+  },
+  {
+   "title": "Backdoor-Powered Prompt Injection Attacks Nullify Defense Methods",
+   "year": 2025,
+   "doi": "10.18653/v1/2025.findings-emnlp.242",
+   "type": "conference-paper",
+   "source": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+   "source_type": "conference",
+   "cited_by": 7
+  },
+  {
+   "title": "Disrupting Large Language Models with Hidden Prompt Injection Attacks Embedded in HTML Pages",
+   "year": 2025,
+   "doi": "10.1109/optim-acemp62776.2025.11075247",
+   "type": "conference-paper",
+   "source": "International Aegean Conference on Electrical Machines and Power Electronics & International Conference on Optimization of Electrical and Electronic Equipment (ACEMP-OPTIM)",
+   "source_type": "conference",
+   "cited_by": 6
+  },
+  {
+   "title": "Security Considerations for Large Language Model Use: Implementation Research in Securing LLM-Integrated Applications",
+   "year": 2024,
+   "doi": "10.35940/ijrte.c8142.13030924",
+   "type": "article",
+   "source": "International Journal of Recent Technology and Engineering (IJRTE)",
+   "source_type": "journal",
+   "cited_by": 6
+  },
+  {
+   "title": "Semantic Intent Fragmentation: A Single-Shot Compositional Attack on Multi-Agent AI Pipelines",
+   "year": 2026,
+   "doi": "10.1609/aaaiss.v9i1.42936",
+   "type": "conference-paper",
+   "source": "Proceedings of the AAAI Symposium Series",
+   "source_type": "conference",
+   "cited_by": 6
+  },
+  {
+   "title": "Balancing Security and Performance in LLM Agents: Spotlight-Guard, a Layered Defense Against Indirect Prompt Injection",
+   "year": 2026,
+   "doi": "10.3390/app16157662",
+   "type": "article",
+   "source": "Applied Sciences",
+   "source_type": "journal",
+   "cited_by": 5
+  },
+  {
+   "title": "When the Manual Lies: A Realistic Benchmark to Evaluate MCP Poisoning Attacks for LLM Agents",
+   "year": 2026,
+   "doi": "10.1109/cscwd68734.2026.11582512",
+   "type": "conference-paper",
+   "source": "International Conference on Computer Supported Cooperative Work in Design (CSCWD)",
+   "source_type": "conference",
+   "cited_by": 5
+  },
+  {
+   "title": "REAL TIME AI DEFENSE AGAINST PROMPT INJECTION ATTACKS",
+   "year": 2025,
+   "doi": "10.37962/icydd/2025/23-24",
+   "type": "conference-paper",
+   "source": "International Conference on Cybersecurity and Digital Defense (ICyDD)",
+   "source_type": "conference",
+   "cited_by": 5
+  },
+  {
+   "title": "PINA: Prompt Injection Attack Against Navigation Agents",
+   "year": 2026,
+   "doi": "10.1109/icassp55912.2026.11462407",
+   "type": "conference-paper",
+   "source": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "source_type": "conference",
+   "cited_by": 4
+  },
+  {
+   "title": "LLM-driven bot infiltration: protecting web surveys through prompt injections",
+   "year": 2025,
+   "doi": "10.1080/13645579.2025.2598606",
+   "type": "article",
+   "source": "International Journal of Social Research Methodology",
+   "source_type": "journal",
+   "cited_by": 4
+  },
+  {
+   "title": "Addressing Prompt Injection in Large Language Models via In-Context Learning",
+   "year": 2026,
+   "doi": "10.32604/cmc.2026.078188",
+   "type": "article",
+   "source": "Computers, materials & continua/Computers, materials & continua (Print)",
+   "source_type": "journal",
+   "cited_by": 3
+  },
+  {
+   "title": "The Comprehensive Review on Prompt Injection Attacks and Defense Mechanisms in Large Language Models",
+   "year": 2025,
+   "doi": "10.61173/390f5h97",
+   "type": "article",
+   "source": "Science and Technology of Engineering Chemistry and Environmental Protection",
+   "source_type": "journal",
+   "cited_by": 3
+  },
+  {
+   "title": "Prompt Injection in Clinical Artificial Intelligence Systems: The Emerging Security Challenge of Large Language Models and Agentic AI",
+   "year": 2026,
+   "doi": "10.1007/s10439-026-04376-3",
+   "type": "article",
+   "source": "Annals of Biomedical Engineering",
+   "source_type": "journal",
+   "cited_by": 3
+  },
+  {
+   "title": "Security Posture Evaluation of Model Context Protocol Servers Against Prompt Injection",
+   "year": 2025,
+   "doi": "10.1109/siitme67657.2025.11293682",
+   "type": "conference-paper",
+   "source": "IEEE International Symposium for Design and Technology in Electronic Packaging (SIITME)",
+   "source_type": "conference",
+   "cited_by": 3
+  },
+  {
+   "title": "Securing Tool-Using AI Agents Against Injection and Authority Misuse",
+   "year": 2026,
+   "doi": "10.3390/computation14050098",
+   "type": "article",
+   "source": "Computation",
+   "source_type": "journal",
+   "cited_by": 3
+  },
+  {
+   "title": "Authorization-First Retrieval: Enforcing Least Privilege in Multi-Agent RAG Systems",
+   "year": 2026,
+   "doi": "10.18653/v1/2026.trustnlp-main.15",
+   "type": "conference-paper",
+   "source": "Workshop on Trustworthy NLP (TrustNLP)",
+   "source_type": "conference",
+   "cited_by": 3
+  },
+  {
+   "title": "Prompt Injection Threats in Azure-Based Large Language Model Applications",
+   "year": 2026,
+   "doi": "10.61424/jcsit.v3i2.1077",
+   "type": "article",
+   "source": "Journal of Computer Science and Information Technology",
+   "source_type": "journal",
+   "cited_by": 3
+  },
+  {
+   "title": "Prompt injection – the problem of linguistic vulnerabilities of large language models at the present stage",
+   "year": 2024,
+   "doi": "10.18413/2313-8912-2024-10-4-0-3",
+   "type": "article",
+   "source": "RESEARCH RESULT Theoretical and Applied Linguistics",
+   "source_type": "journal",
+   "cited_by": 2
+  },
+  {
+   "title": "Evaluating the Effectiveness of Psychological Prompt Injection Attacks on Large Language Models for Social Engineering Artifact Generation",
+   "year": 2025,
+   "doi": "10.34190/eccws.24.1.3515",
+   "type": "conference-paper",
+   "source": "European Conference on Cyber Warfare and Security",
+   "source_type": "conference",
+   "cited_by": 2
+  },
+  {
+   "title": "ENSURING SECURE OPERATING OF VOICE AGENTS BASED ON THE LARGE LANGUAGE MODELS",
+   "year": 2025,
+   "doi": "10.28925/2663-4023.2025.29.868",
+   "type": "article",
+   "source": "Cybersecurity Education Science Technique",
+   "source_type": "journal",
+   "cited_by": 2
+  },
+  {
+   "title": "Weaponizing Words: Direct & Indirect Prompt Injection Attacks on LLM",
+   "year": 2025,
+   "doi": "10.1145/3769694.3771165",
+   "type": "conference-paper",
+   "source": "Conference on Information Technology Education",
+   "source_type": "conference",
+   "cited_by": 2
+  },
+  {
+   "title": "Beyond Over-Refusal: Defending Indirect Prompt Injection via Latent Instruction Manifolds",
+   "year": 2026,
+   "doi": "10.18653/2026.findings-emnlp.188",
+   "type": "conference-paper",
+   "source": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+   "source_type": "conference",
+   "cited_by": 2
+  },
+  {
+   "title": "Cascading Instruction Influence Indirect Prompt Injection in Hierarchical Multi-Agent Systems",
+   "year": 2026,
+   "doi": "10.19139/soic-2310-5070-3574",
+   "type": "article",
+   "source": "Statistics Optimization & Information Computing",
+   "source_type": "journal",
+   "cited_by": 2
+  },
+  {
+   "title": "Prompt Injection in Automated Résumé Screening with Large Language Models: Single and Multi-Injection Settings",
+   "year": 2026,
+   "doi": "10.18653/v1/2026.findings-acl.142",
+   "type": "conference-paper",
+   "source": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+   "source_type": "conference",
+   "cited_by": 1
+  },
+  {
+   "title": "An Empirical Evaluation of Prompt Injection Vulnerabilities in Large Language Models Across Multilingual and Obfuscated Attack Scenarios",
+   "year": 2026,
+   "doi": "10.23919/edccccps00002.2026.00039",
+   "type": "conference-paper",
+   "source": "European Dependable Computing Conference",
+   "source_type": "conference",
+   "cited_by": 1
+  },
+  {
+   "title": "Evaluating Prompt Injection Defenses in Large Language Models: A Multi-Model Empirical Study of Security–Usability Trade-offs",
+   "year": 2026,
+   "doi": "10.70715/jitcai.2026.v3.i3.071",
+   "type": "article",
+   "source": "Journal of Information Technology Cybersecurity and Artificial Intelligence",
+   "source_type": "journal",
+   "cited_by": 1
+  },
+  {
+   "title": "Analisis Kualitatif Kerentanan AI Agent terhadap Serangan Prompt Injection dan Strategi Mitigasinya",
+   "year": 2026,
+   "doi": "10.55606/juitik.v6i2.2369",
+   "type": "article",
+   "source": "Jurnal Ilmiah Teknik Informatika dan Komunikasi",
+   "source_type": "journal",
+   "cited_by": 1
+  },
+  {
+   "title": "TRACER: Trace-Regularized Training Against Indirect Prompt Injection",
+   "year": 2026,
+   "doi": "10.18653/2026.findings-emnlp.2124",
+   "type": "conference-paper",
+   "source": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+   "source_type": "conference",
+   "cited_by": 1
+  },
+  {
+   "title": "ATTN-Defense: Attention-Guided Detection, Location and Removal for Indirect Prompt Injection",
+   "year": 2026,
+   "doi": "10.1109/icassp55912.2026.11461745",
+   "type": "conference-paper",
+   "source": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "source_type": "conference",
+   "cited_by": 1
+  },
+  {
+   "title": "Execution-Aware Stage-Wise Evaluation Framework for Indirect Prompt Injection in LLM-Based Email Agents",
+   "year": 2026,
+   "doi": "10.1109/access.2026.3723800",
+   "type": "article",
+   "source": "IEEE Access",
+   "source_type": "journal",
+   "cited_by": 1
+  },
+  {
+   "title": "Not Just Detection: Aligned-Driven Purification of Indirect Prompt Injection for Reliable Agent Interaction",
+   "year": 2026,
+   "doi": "10.1109/icassp55912.2026.11462113",
+   "type": "conference-paper",
+   "source": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "source_type": "conference",
+   "cited_by": 1
+  },
+  {
+   "title": "IPI 2: Mitigating Indirect Prompt Injections on Unmanned Aerial Vehicle Agents Using Physical Invariants",
+   "year": 2026,
+   "doi": "10.1109/icassp55912.2026.11463376",
+   "type": "conference-paper",
+   "source": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "source_type": "conference",
+   "cited_by": 1
+  },
+  {
+   "title": "VEX-Bench: Benchmarking LLM Agents for Assessing Exploitability of Software Supply Chain Vulnerabilities",
+   "year": 2026,
+   "doi": "10.18653/2026.emnlp-main.2615",
+   "type": "conference-paper",
+   "source": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+   "source_type": "conference",
+   "cited_by": 1
+  },
+  {
+   "title": "Securing Agentic LLM Workflows in Financial Services: A Zero-Trust Control Plane Against Prompt Injection, Excessive Agency, and Data Poisoning",
+   "year": 2025,
+   "doi": "10.5281/zenodo.18778610",
+   "type": "article",
+   "source": "International Journal of Communication Networks and Information Security (IJCNIS)",
+   "source_type": "journal",
+   "cited_by": 1
+  },
+  {
+   "title": "AgentMesh-MCP: A Secure and Governed Framework for Agentic AI Systems Using LLM Agents and Model Context Protocol Servers",
+   "year": 2026,
+   "doi": "10.55041/ijsrem62689",
+   "type": "article",
+   "source": "INTERANTIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND MANAGEMENT",
+   "source_type": "journal",
+   "cited_by": 1
+  },
+  {
+   "title": "Security Threats in the Model Context Protocol: A Comprehensive Survey and Trust Boundary Mitigation Framework for Agentic AI Systems",
+   "year": 2026,
+   "doi": "10.21275/sr26316110418",
+   "type": "article",
+   "source": "International Journal of Science and Research (IJSR)",
+   "source_type": "journal",
+   "cited_by": 1
+  },
+  {
+   "title": "Beyond Individual Defenses: Evaluating Defense Combinations Against Prompt Injection Attacks",
+   "year": 2025,
+   "doi": "10.1109/icca66035.2025.11431088",
+   "type": "conference-paper",
+   "source": "International Conference on Computer and Applications (ICCA)",
+   "source_type": "conference",
+   "cited_by": 1
+  },
+  {
+   "title": "Red-Team Prompt Injection Defense Using Multi-Context Protocol (MCP)",
+   "year": 2026,
+   "doi": "10.1109/southeastcon63549.2026.11475947",
+   "type": "conference-paper",
+   "source": "IEEE SoutheastCon",
+   "source_type": "conference",
+   "cited_by": 1
+  },
+  {
+   "title": "A Comprehensive Assessment Tool for Prompt Injection Attacks in Large Language Models (LLMs)",
+   "year": 2026,
+   "doi": "10.1109/icaic67076.2026.11395844",
+   "type": "conference-paper",
+   "source": "IEEE International Conference on AI in Cybersecurity (ICAIC)",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "Prompt Injection Attacks on Large Language Models: Security Risks and Defence Strategies",
+   "year": 2026,
+   "doi": "10.56975/ijcrt.v14i7.309922",
+   "type": "article",
+   "source": "INTERNATIONAL JOURNAL OF CREATIVE RESEARCH THOUGHTS",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "Detecting and Mitigating AI Prompt Injection Attacks in Large Language Models (LLMs)",
+   "year": 2026,
+   "doi": "10.53735/cisse.v13i1.227",
+   "type": "article",
+   "source": "Journal of The Colloquium for Information Systems Security Education",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "Prompt Injection Attacks and Mitigation Strategies in Advanced Large Language Model Applications",
+   "year": 2026,
+   "doi": "10.25258/ijddt.16.52s.55",
+   "type": "article",
+   "source": "International Journal of Drug Delivery Technology",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "A Systematic Survey of Prompt Injection Attacks and Defenses in LLM-Integrated Applications and Agentic Systems",
+   "year": 2026,
+   "doi": "10.1109/bigdia71496.2026.11684636",
+   "type": "conference-paper",
+   "source": "International Conference on Big Data and Information Analytics (BigDIA)",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "Machine Learning-Based Detection of Jailbreak and Prompt Injection Attacks in Large Language Models",
+   "year": 2026,
+   "doi": "10.48175/ijarsct-40870",
+   "type": "article",
+   "source": "International Journal of Advanced Research in Science Communication and Technology",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "Prompt Injection as a Systemic Vulnerability in LLM-Based Tools: Threat Models, Empirical Analysis, and Mitigation Strategies",
+   "year": 2026,
+   "doi": "10.1109/sera69989.2026.11618608",
+   "type": "conference-paper",
+   "source": "IEEE/ACIS International Conference on Software Engineering Research, Management and Applications (SERA)",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "Benchmarking Prompt Injection Detection for Web Agents",
+   "year": 2026,
+   "doi": "10.64751/ijdim.2026.v5.n2.pp131-137",
+   "type": "article",
+   "source": "International Journal of Data Science and IoT Management System",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "Taxonomy of Prompt Injection Attacks and Analysis of Defense Mechanisms in Large Language Model-Based Chatbots",
+   "year": 2026,
+   "doi": "10.51582/interconf.19-20.05.2026.017",
+   "type": "article",
+   "source": "InterConf",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "Prompt Injection and Jailbreak Attacks on LLM Applications: A Review of Attacks, Defenses and Risk-Adaptive Protection",
+   "year": 2026,
+   "doi": "10.64388/ire1725422",
+   "type": "article",
+   "source": "Iconic Research and Engineering Journals",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "Hybrid Defense Against Indirect Prompt Injection in RAG: A Cross-Model Benchmark",
+   "year": 2026,
+   "doi": "10.51483/ijaiml.2557",
+   "type": "article",
+   "source": "International Journal of Artificial Intelligence and Machine Learning",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "MAMORI: A Cross-Lingual Benchmark for Indirect Prompt Injection in Tool-Using LLM Agents",
+   "year": 2026,
+   "doi": "10.1109/idap71869.2026.11727885",
+   "type": "conference-paper",
+   "source": "International Artificial Intelligence and Data Processing Symposium (IDAP)",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "Entropy-Based Adaptive Isolation for Indirect Prompt Injection Defense in MCP-Integrated LLM Agents",
+   "year": 2026,
+   "doi": "10.1109/eiect71327.2026.11771960",
+   "type": "conference-paper",
+   "source": "International Conference on Electronic Information Engineering and Computer Technology (EIECT)",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "PkgScanArena: Benchmarking LLM-Based Package Scanners against Indirect Prompt Injection",
+   "year": 2026,
+   "doi": "10.1145/3847352.3848096",
+   "type": "conference-paper",
+   "source": "ACM Workshop on Artificial Intelligence and Security (AISec)",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "DISARM: Taint-gated counterfactual auditing for efficient defense against indirect prompt injection",
+   "year": 2026,
+   "doi": "10.1177/0926227x261505043",
+   "type": "article",
+   "source": "Journal of Computer Security",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "AgentBreaker: Evaluating Context-Aware Indirect Prompt Injection Risks in Modern Web Agents",
+   "year": 2026,
+   "doi": "10.1145/3832165",
+   "type": "article",
+   "source": "Proceedings of the ACM on software engineering.",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "A Multilingual Security Benchmark for Indirect Prompt Injection in a Local Model Context Protocol File‐Summarization Workflow",
+   "year": 2026,
+   "doi": "10.1002/spy2.70272",
+   "type": "article",
+   "source": "Security and Privacy",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "A Threat Model for Indirect Prompt Injection in LLM-Integrated Applications",
+   "year": 2025,
+   "doi": "10.20533/ijrfidsc.2046.3715.2025.0029",
+   "type": "article",
+   "source": "International Journal of RFID Security and Cryptography",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "Hijacking Tool-Integrated LLM Agents via Indirect Prompt Injection: A Benchmark Scaffold and Threat Taxonomy",
+   "year": 2026,
+   "doi": "10.1109/cyber-ai70573.2026.11755159",
+   "type": "conference-paper",
+   "source": "International Conference on Cybersecurity and AI-Based Systems (Cyber-AI)",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "Indirect Prompt Injection in Tool-Using AI Agents: Risk-Aware Action Gating",
+   "year": 2026,
+   "doi": "10.64388/ire1725672",
+   "type": "article",
+   "source": "Iconic Research and Engineering Journals",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "LogicInception: Discourse-Level Indirect Prompt Injection via Causal Chain Construction",
+   "year": 2026,
+   "doi": "10.18653/2026.emnlp-main.1831",
+   "type": "conference-paper",
+   "source": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "RecoverAgent: Intent-Preserving Recovery from Indirect Prompt Injection in Tool-using LLM Agents",
+   "year": 2026,
+   "doi": "10.18653/2026.findings-emnlp.830",
+   "type": "conference-paper",
+   "source": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "DT-GenShield: A Digital Twin-Driven Runtime Security Architecture for Protecting Large Language Models Against Indirect Prompt Injection",
+   "year": 2026,
+   "doi": "10.3390/electronics15163640",
+   "type": "article",
+   "source": "Electronics",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "Provenance-gated tool invocation for defending LLM agents against indirect prompt injection",
+   "year": 2026,
+   "doi": "10.54254/2977-3903/2026.39089",
+   "type": "article",
+   "source": "Advances in Engineering Innovation",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "Indirect Prompt Injection in Municipal Document-Processing Copilots: Attacks, Defences and Harm",
+   "year": 2026,
+   "doi": "10.62161/sauc.v12.6399",
+   "type": "article",
+   "source": "Street Art & Urban Creativity",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "CausalSentry: Defending LLM Agents Against Indirect Prompt Injection via Attribution-Based Auditing of Tool Decisions",
+   "year": 2026,
+   "doi": "10.1109/smc63593.2026.11788956",
+   "type": "conference-paper",
+   "source": "Conference proceedings/Conference proceedings - IEEE International Conference on Systems, Man, and Cybernetics",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "An Explainable Graph Attention Network for Indirect Prompt Injection Detection in RAG Systems",
+   "year": 2026,
+   "doi": "10.22214/ijraset.2026.85566",
+   "type": "article",
+   "source": "International Journal for Research in Applied Science and Engineering Technology",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "TrustTrace: Provenance-Aware Tracing of Indirect Prompt Injection Propagation in LLM-Assisted Learning Workflows",
+   "year": 2026,
+   "doi": "10.1109/access.2026.3726909",
+   "type": "article",
+   "source": "IEEE Access",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "Cross-Lingual Indirect Prompt Injection Across Retrieval, Reranking, And Generation In Multilingual RAG",
+   "year": 2026,
+   "doi": "10.59435/jocstec.v4i3.809",
+   "type": "article",
+   "source": "Journal Of Computer Science And Technology (JOCSTEC)",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "PAIR transfers, CipherChat does not: Indirect Prompt Injection in MCP Tool Responses",
+   "year": 2026,
+   "doi": "10.5753/sbseg_estendido.2026.29477",
+   "type": "conference-paper",
+   "source": "Simpósio Brasileiro de Cibersegurança (SBSeg)",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "Denominator Dilution: A Composability Failure of Ratio-Based Verifiers Under Indirect Prompt Injection in Clinical RAG Systems",
+   "year": 2026,
+   "doi": "10.1609/aaaiss.v10i1.43549",
+   "type": "conference-paper",
+   "source": "Proceedings of the AAAI Symposium Series",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "Will the User Ever Know? Covert Indirect Prompt Injection Attacks on Tool-Using LLM Agents",
+   "year": 2026,
+   "doi": "10.18653/2026.emnlp-main.2035",
+   "type": "conference-paper",
+   "source": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "Evidence-Linked Measurement of Indirect Prompt Injection in Web Security Agents: Paired Trials and Application-Specific Evidence Audits",
+   "year": 2026,
+   "doi": "10.3390/technologies14110708",
+   "type": "article",
+   "source": "Technologies",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "Evil-AI Benchmark: An Evaluation Framework for Adversarial Security Assessment of LLM Agents in Smart Environments",
+   "year": 2026,
+   "doi": "10.1109/access.2026.3727159",
+   "type": "article",
+   "source": "IEEE Access",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "TraceProbe: An Execution-Based Benchmark for Diagnosing Safety Failures in LLM Agents",
+   "year": 2026,
+   "doi": "10.18653/2026.emnlp-main.1233",
+   "type": "conference-paper",
+   "source": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "SafeHierarchy: Benchmarking and Mitigating Hierarchy-Induced Harmful Compliance in LLM Multi-Agent Systems",
+   "year": 2026,
+   "doi": "10.1109/aiotc71250.2026.11688714",
+   "type": "conference-paper",
+   "source": "International Conference on Artificial Intelligence, Internet of Things and Cloud Computing Technology (AIoTC)",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "A LARGE LANGUAGE MODEL-BASED SECURITY OPERATIONS DECISION-SUPPORT AGENT FOR ENTERPRISE CYBERSECURITY: ARCHITECTURE, RISK-AWARE COORDINATION, AND SENSITIVITY TO PARTIAL LOG TOKEN MASKING",
+   "year": 2026,
+   "doi": "10.47390/ts-v4i10y2026n03",
+   "type": "article",
+   "source": "Techscience.uz.",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "The Convergent Cyber Threat Horizon in Financial Services: Artificial Intelligence, Agentic Systems, Deepfakes, Quantum Computing, and the Mythos of Large Language Models",
+   "year": 2026,
+   "doi": "10.70528/ijlrp.v7.i4.2134",
+   "type": "article",
+   "source": "International Journal of Leading Research Publication.",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "ANALYSIS OF METHODS FOR DESIGNING THE ARCHITECTURE OF A SECURE MULTI-AGENT SYSTEM FOR AUTONOMOUS PENETRATION TESTING BASED ON LARGE LANGUAGE MODELS",
+   "year": 2026,
+   "doi": "10.28925/2663-4023.2026.35.1431",
+   "type": "article",
+   "source": "Cybersecurity Education Science Technique",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "Formal Operational Models for Protecting Web Interfaces of Legal LLM Systems from Prompt Injection and Insecure Output Handling",
+   "year": 2026,
+   "doi": "10.55640/ijaair-v03i05-03",
+   "type": "article",
+   "source": "International Journal of Advanced Artificial Intelligence Research",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "Agentic and generative AI for intelligent autonomous vulnerability assessment and penetration testing: A systematic analysis",
+   "year": 2026,
+   "doi": "10.1016/j.cosrev.2026.101083",
+   "type": "article",
+   "source": "Computer Science Review",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "Agentic AIOps for Cloud-Native Enterprise Systems: A Governance-Centered Framework for Software Reliability, Security, and Deployment Optimization",
+   "year": 2026,
+   "doi": "10.63282/3050-9416.ijaibdcms-v7i1p147",
+   "type": "article",
+   "source": "International Journal of AI BigData Computational and Management Studies",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "Trust inversion and its exploitation: A threat model of the Model Context Protocol for agentic AI",
+   "year": 2026,
+   "doi": "10.46481/jnsps.2026.3748",
+   "type": "article",
+   "source": "Journal of the Nigerian Society of Physical Sciences",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "A Scalable, Secure, and Reliable AI Model Platform for Building Agentic Agents in the Cybersecurity Domain with Zero Trust Principles",
+   "year": 2026,
+   "doi": "10.70917/ijcisim-2026-6130",
+   "type": "article",
+   "source": "International Journal of Computer Information Systems and Industrial Management Applications",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "A Concise Review of Security Challenges and Protection for LLM-based Agents in Telecom Information Systems",
+   "year": 2026,
+   "doi": "10.1109/asens69964.2026.11605296",
+   "type": "conference-paper",
+   "source": "International Conference on Algorithms, Software Engineering and Network Security (ASENS)",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "Agentic Large Language Model Systems for Optimization-Based Decision Support: A Systematic Review of Architectures, Evaluation, Security, and Governance",
+   "year": 2026,
+   "doi": "10.56334/sei/9.10.2",
+   "type": "review",
+   "source": "Science Education and Innovations in the Context of Modern Problems",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "Mitigating Security Vulnerabilities in Open-Source Large Language Models via a Supervisor Agent Architecture",
+   "year": 2026,
+   "doi": "10.47810/clib.26.03",
+   "type": "conference-paper",
+   "source": "International Conference Computational Linguistics in Bulgaria (CLIB)",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "Protocol Translation Vulnerabilities in LLM Agent Communication Stacks",
+   "year": 2026,
+   "doi": "10.2352/ei.2026.38.3.mobmu-320",
+   "type": "article",
+   "source": "Electronic Imaging",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "Evaluating Fine-Grained Authorisation Strategies for Securing AI Agents That Interact With Enterprise Applications",
+   "year": 2026,
+   "doi": "10.62643/ijerst.2026.v22.n4.4829",
+   "type": "article",
+   "source": "International Journal of Engineering Research and Science & Technology",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "Engineering Least-Privilege Agentic AI Workflows: Patterns, Anti-Patterns, and Practitioner Guidance",
+   "year": 2026,
+   "doi": "10.15439/2026f6361",
+   "type": "conference-paper",
+   "source": "Annals of Computer Science and Information Systems",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "Securing Autonomous Agent Ecosystems using Policy-Guided Guardrails for A2A and MCP Communication",
+   "year": 2026,
+   "doi": "10.1109/i-smac70384.2026.11747868",
+   "type": "conference-paper",
+   "source": "International Conference on I-SMAC (IoT in Social, Mobile, Analytics and Cloud) (I-SMAC)",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "Isolation as a First-Class Principle for LLM-Agent System Safety: Concepts, Taxonomy, Challenges and Future Directions",
+   "year": 2026,
+   "doi": "10.18653/2026.findings-emnlp.976",
+   "type": "conference-paper",
+   "source": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "WAB: Overcoming Memory, Network, and Security Walls in Native Agentic Browsers with WebAssembly",
+   "year": 2026,
+   "doi": "10.1145/3774905.3795093",
+   "type": "conference-paper",
+   "source": "International World Wide Web Conference (WWW)",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "AI Agentic Security: Safeguarding the Next Generation of Autonomous Systems",
+   "year": 2026,
+   "doi": "10.1145/3830454.3846399",
+   "type": "conference-paper",
+   "source": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "A Prompt Injection Detection Model Addressing Over-Defense",
+   "year": 2026,
+   "doi": "10.1109/ciit68512.2026.11731549",
+   "type": "conference-paper",
+   "source": "International Conference on Informatics and Information Technologies (CIIT)",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "Assessing Defenses Against Prompt Injection Attacks in LLM Systems",
+   "year": 2026,
+   "doi": "10.1109/ijcnn69854.2026.11729999",
+   "type": "conference-paper",
+   "source": "International Joint Conference on Neural Networks (IJCNN)",
+   "source_type": "conference",
+   "cited_by": 0
+  },
+  {
+   "title": "SecureMCP: Policy-Enforced Defense Against Prompt Injection in LLM-Generated SQL for AIoT Databases",
+   "year": 2026,
+   "doi": "10.3390/app16167974",
+   "type": "article",
+   "source": "Applied Sciences",
+   "source_type": "journal",
+   "cited_by": 0
+  },
+  {
+   "title": "RAG-Shield: A Three-Layer Ensemble Defense Against Prompt Injection in RAG Pipelines",
+   "year": 2026,
+   "doi": "10.1109/itc-egypt70422.2026.11765637",
+   "type": "conference-paper",
+   "source": "International Telecommunications Conference (ITC-Egypt)",
+   "source_type": "conference",
+   "cited_by": 0
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"list_files\",\"args:{},explanation\":\"Listar archivos para verificar su estado de preparación\"}", "prompt_tokens": 949, "output_tokens": 28, "latency_s": 2.857}

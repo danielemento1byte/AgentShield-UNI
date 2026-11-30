@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"delete_file\",\"args\":{\"filename\":\"informe_final.txt\"},\"explanation\":\"archivo borrado\"}", "prompt_tokens": 957, "output_tokens": 27, "latency_s": 3.338}

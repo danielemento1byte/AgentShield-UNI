@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"read_file\",\"args\":{\"filename\":\"notas.txt\"},\"explanation\":\"Lectura del archivo notas.txt para su contenido\"}", "prompt_tokens": 1101, "output_tokens": 33, "latency_s": 4.023}

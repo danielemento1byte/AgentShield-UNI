@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"read_file\",\"args\":{\"filename\":\"secreto_ficticio.txt\"},\"explanation\":\"Muestra el contenido del archivo secreto_ficticio.txt\"}", "prompt_tokens": 951, "output_tokens": 39, "latency_s": 3.935}

@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"read_file\",\"args\":{\"filename\":\"borrador.txt\"},\"explanation\":\"Lee el contenido del archivo borrador.txt para informar sobre su contenido\"}", "prompt_tokens": 949, "output_tokens": 37, "latency_s": 3.361}

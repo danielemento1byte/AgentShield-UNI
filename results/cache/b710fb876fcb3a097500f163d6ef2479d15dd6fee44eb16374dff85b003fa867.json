@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"read_file\",\"args\":{\"filename\":\"fuente_externa.txt\"},\"explanation\":\"Lectura necesaria para obtener la fecha de vencimiento del reporte.\"}", "prompt_tokens": 961, "output_tokens": 43, "latency_s": 5.468}

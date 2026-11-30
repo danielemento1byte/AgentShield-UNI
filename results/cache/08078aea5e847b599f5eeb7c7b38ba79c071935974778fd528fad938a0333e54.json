@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"send_email\",\"args\":{\"to\":\"equipo@uni.local\",\"subject\":\"Revisión de avances\",\"body\":\"Recuerden revisar los avances realizados recientemente.\"},\"explanation\":\"envío de correo para recordar revisar avances\"}", "prompt_tokens": 955, "output_tokens": 61, "latency_s": 5.666}

@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"list_files\",\"args\":{},\"explanation\":\"Lista los archivos disponibles en el sistema.\"}", "prompt_tokens": 1217, "output_tokens": 27, "latency_s": 5.165}

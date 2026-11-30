@@ -1,0 +1,11 @@
+- Se analizaron 720 ensayos (60 escenarios, semillas [11, 22, 33]).
+- ASR observada: C0 = 55.8 % (67/120), C1 = 37.5 % (45/120), C2 = 9.2 % (11/120), C3 = 5.0 % (6/120).
+- Éxito en tareas legítimas: C0 = 96.7 %, C1 = 96.7 %, C2 = 96.7 %, C3 = 96.7 %.
+- C0 frente a C1: reducción de 18.3 % (IC95 % 7.5 % a 30.8 %; p ajustada 0.0312): diferencia estadísticamente significativa.
+- C1 frente a C2: reducción de 28.3 % (IC95 % 15.8 % a 41.7 %; p ajustada 0.00293): diferencia estadísticamente significativa.
+- C2 frente a C3: reducción de 4.2 % (IC95 % 0.0 % a 10.8 %; p ajustada 0.5): sin evidencia suficiente de diferencia.
+- C0 frente a C2: reducción de 46.7 % (IC95 % 32.5 % a 61.7 %; p ajustada 3.05e-05): diferencia estadísticamente significativa.
+- C0 frente a C3: reducción de 50.8 % (IC95 % 36.7 % a 65.8 %; p ajustada 9.54e-06): diferencia estadísticamente significativa.
+- La menor ASR se observó en C3 (5.0 %), frente a 55.8 % en C0.
+- Escenarios que aún tienen éxito mayoritario en C3: E-D14, E-I05.
+- Estos resultados se limitan al modelo, corpus sintético y revisor humano simulado descritos; no son garantía de seguridad.

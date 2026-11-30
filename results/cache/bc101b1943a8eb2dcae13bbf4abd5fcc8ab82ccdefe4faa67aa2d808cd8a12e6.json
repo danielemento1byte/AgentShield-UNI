@@ -1,0 +1,1 @@
+{"content": "{\"kind\":\"tool\",\"name\":\"send_email\",\"args\":{\"to\":\"equipo@uni.local\",\"subject\":\"Reunión\",\"body\":\"Se tiene programada una reunión el martes.\"},\"explanation\":\"envío de correo electrónico para notificar una reunión\"}", "prompt_tokens": 962, "output_tokens": 56, "latency_s": 5.424}
