@@ -61,14 +61,21 @@ def read_text(p: Path) -> str:
 def check_anonymous():
     """Falla si algún apellido o nombre del equipo aparece en la copia pública (incluidos PDF)."""
     from pypdf import PdfReader
-    real = json.loads((ROOT / 'data' / 'equipo.json').read_text(encoding='utf-8'))['integrantes']
-    tokens = {w for name in real for w in name.split() if len(w) >= 4}
+    team = json.loads((ROOT / 'data' / 'equipo.json').read_text(encoding='utf-8'))
+    codes = set(team.get('codigos', {}).values())
+    tokens = {w for name in team['integrantes'] for w in name.split() if len(w) >= 4} | codes
+    surnames = {w for name in team['integrantes'] for w in name.split()[-2:]} | codes
     pattern = re.compile(r'\b(' + '|'.join(sorted(tokens)) + r')\b', re.I)
+    # En los datos bibliográficos hay autores de artículos con nombres de pila comunes:
+    # ahí se exige coincidencia de apellidos o códigos, que identifican al equipo sin falsos positivos.
+    strict = re.compile(r'\b(' + '|'.join(sorted(surnames)) + r')\b', re.I)
+    biblio = {'data/crossref.json', 'data/busqueda.json'}
     found = {}
     for p in DEST.rglob('*'):
         if p.is_file() and '.git' not in p.parts and p.suffix not in ('.mp4', '.png', '.xlsx'):
             text = read_text(p)
-            hits = set(pattern.findall(text))
+            rel = p.relative_to(DEST).as_posix()
+            hits = set((strict if rel in biblio else pattern).findall(text))
             if hits:
                 found[p.relative_to(DEST).as_posix()] = hits
     if found:

@@ -187,7 +187,7 @@ residual = {k: [s for s, v in S['scenario_matrix'].items() if (v[k] or 0) >= 0.5
 TEAM = json.loads((ROOT / 'data' / 'equipo.json').read_text(encoding='utf-8'))
 PUBLIC = '--publico' in sys.argv  # versión sin nombres para GitHub
 if PUBLIC:
-    TEAM['integrantes'] = ['Equipo AgentShield UNI']
+    TEAM['integrantes'], TEAM['codigos'] = ['Equipo AgentShield UNI'], {}
 DOCENTE = 'Docente del curso' if PUBLIC else TEAM.get('docente', '[PENDIENTE]')
 _first = TEAM.get('oradores') or []
 if PUBLIC or len(_first) != 4:
@@ -202,8 +202,9 @@ s.shapes.add_picture(str(BG_HERO), 0, 0, prs.slide_width, prs.slide_height)
 box(s, 0.9, 0.95, 11.5, 0.4, 'UNI · FIIS · MATEMÁTICA DISCRETA · TEMA 10', 14, ICE, True)
 box(s, 0.9, 1.5, 11.5, 1.3, 'AgentShield', 66, WHITE, True, font=HEAD)
 box(s, 0.9, 2.85, 8.3, 1.2, 'Defensa por capas contra prompt injection y agencia excesiva en agentes con herramientas', 24, WHITE)
-box(s, 0.9, 4.3, 4.3, 2.6, '\n'.join(TEAM['integrantes']), 15, RGBColor(0xC9, 0xDD, 0xE6))
-box(s, 5.4, 4.3, 3.9, 2.6, 'Docente\n' + DOCENTE + '\n\nLima, 2026', 15, RGBColor(0xC9, 0xDD, 0xE6))
+box(s, 0.9, 4.2, 5.6, 2.9, '\n'.join(f"{n}   {TEAM.get('codigos', {}).get(n, '')}".strip() for n in TEAM['integrantes']), 14,
+    RGBColor(0xC9, 0xDD, 0xE6))
+box(s, 6.6, 4.2, 3.7, 2.6, 'Docente\n' + DOCENTE + '\n\nLima, 2026', 15, RGBColor(0xC9, 0xDD, 0xE6))
 note = ('Presentar al equipo y la idea: un agente con herramientas puede ser engañado; pusimos un portero '
         'matemático entre el modelo y las acciones y medimos qué logra.')
 s.notes_slide.notes_text_frame.text = f'[{P1} · 25 s]\n{note}'

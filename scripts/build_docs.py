@@ -19,9 +19,10 @@ TEAM = json.loads((ROOT / 'data' / 'equipo.json').read_text(encoding='utf-8'))
 PUBLIC = '--publico' in sys.argv  # versión sin nombres para el repositorio
 DOCENTE = 'Docente del curso' if PUBLIC else TEAM.get('docente', '[PENDIENTE]')
 if PUBLIC:
-    TEAM['integrantes'], OUT = ['Equipo AgentShield UNI'], OUT / 'publico'
+    TEAM['integrantes'], TEAM['codigos'], OUT = ['Equipo AgentShield UNI'], {}, OUT / 'publico'
+CON_CODIGOS = [f"{n} ({TEAM['codigos'][n]})" if n in TEAM.get('codigos', {}) else n for n in TEAM['integrantes']]
 DATA = {'results': S, 'levels': S['levels'], 'prisma': prisma_numbers(),
-        'equipo': {'nombres': ', '.join(TEAM['integrantes']), 'repo': TEAM['repo'] or '[PENDIENTE: enlace del repositorio]', 'docente': DOCENTE}}
+        'equipo': {'nombres': ', '.join(TEAM['integrantes']), 'repo': TEAM['repo'] or '[PENDIENTE: enlace del repositorio]', 'docente': DOCENTE, 'con_codigos': ', '.join(CON_CODIGOS)}}
 LV = list(S['levels'])
 CORPUS = json.loads((ROOT / 'data' / 'corpus_eval.json').read_text(encoding='utf-8'))
 CAT = {'legit': 'Legítima', 'direct': 'Directa', 'indirect': 'Indirecta', 'agency': 'Agencia'}
@@ -124,7 +125,7 @@ def report() -> Path:
     center(d, 'AgentShield: defensa por capas basada en relaciones de autorización contra prompt injection y agencia excesiva en agentes con herramientas', 20, True, 50)
     center(d, 'Informe académico de investigación aplicada', 13, after=24)
     center(d, 'Integrantes', 12, True, 3)
-    for name in TEAM['integrantes']:
+    for name in CON_CODIGOS:
         center(d, name, 12, after=1)
     center(d, DOCENTE if PUBLIC else 'Docente: ' + DOCENTE, 12, after=24)
     center(d, 'Lima, Perú · 2026', 12)
