@@ -114,6 +114,9 @@ T = {k: L[k]['task']['p'] for k in LV}
 cmpa = {(c['metric'], c['a'], c['b']): c for c in S['comparisons']}
 residual = {k: [s for s, v in S['scenario_matrix'].items() if (v[k] or 0) >= 0.5] for k in LV}
 TEAM = json.loads((ROOT / 'data' / 'equipo.json').read_text(encoding='utf-8'))
+PUBLIC = '--publico' in sys.argv  # versión sin nombres para GitHub
+if PUBLIC:
+    TEAM['integrantes'] = ['Equipo AgentShield UNI']
 _first = [n.split()[0] for n in TEAM['integrantes']]
 if len(_first) != 5:
     _first = [f'Integrante {i}' for i in range(1, 6)]
@@ -262,7 +265,9 @@ if TEAM['repo']:
     link.text_frame.paragraphs[0].runs[0].hyperlink.address = TEAM['repo']
 
 prs.core_properties.author = prs.core_properties.last_modified_by = 'Equipo AgentShield UNI'
-prs.save(ROOT / 'entregables' / '05_Presentacion_AgentShield.pptx')
+OUT_DIR = ROOT / 'entregables' / ('publico' if PUBLIC else '')
+OUT_DIR.mkdir(parents=True, exist_ok=True)
+prs.save(OUT_DIR / '05_Presentacion_AgentShield.pptx')
 
 total = sum(t[1] for t in TIMES)
 lines = ['# Guion de exposición (12 minutos) y preparación de defensa', '',
@@ -280,5 +285,7 @@ lines += ['## Defensa (5 minutos)', '- Responder en 30–45 s: respuesta directa
           f'- Reparto: {P1}, problema y literatura; {P2}, diseño y código; {P3}, matemática; {P4}, demostración y límites; {P5}, resultados y estadística.',
           '- Si no se sabe: «No lo medimos; para medirlo haríamos…». No inventar.',
           '- Banco de 30 preguntas: `07_Guia_defensa_y_30_preguntas.docx`.', '']
-(ROOT / 'docs' / 'guion.md').write_text('\n'.join(lines), encoding='utf-8')
+GUION = ROOT / 'docs' / ('publico' if PUBLIC else '') / 'guion.md'
+GUION.parent.mkdir(parents=True, exist_ok=True)
+GUION.write_text('\n'.join(lines), encoding='utf-8')
 print('diapositivas', len(prs.slides), 'segundos', total)

@@ -15,7 +15,9 @@ FILES = ['README.md', 'CHANGELOG.md', 'app.py', 'ejecutar.py', 'pytest.ini', 're
          'requirements-lock.txt', 'docs/MATEMATICA_DISCRETA.md', 'docs/PROMPTS.md', 'docs/DECLARACION_IA.md',
          'entregables/08_Video_respaldo_demo.mp4']
 TREES = ['src', 'tests', 'scripts', 'data', 'results/eval', 'results/dev', 'results/cache', 'docs/img', 'entregables/figuras']
-REPORTS = ['03_Informe_academico.pdf', '04_Articulo_cientifico_TECNIA.pdf']  # versiones sin nombres
+REPORTS = ['01_Matriz_bibliografica.xlsx', '02_Protocolo_investigacion.pdf', '03_Informe_academico.pdf',
+           '04_Articulo_cientifico_TECNIA.pdf', '05_Presentacion_AgentShield.pptx', '06_Guion_12min_y_defensa.pdf',
+           '07_Guia_defensa_y_30_preguntas.pdf', '09_Matriz_cumplimiento.pdf']  # versiones sin nombres
 TEAM_ALIAS = 'Equipo AgentShield UNI'
 MIT = """MIT License
 
@@ -36,6 +38,26 @@ OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 """
 
 
+def read_text(p: Path) -> str:
+    """Texto visible de PDF, PPTX, DOCX y texto plano, incluidas propiedades del archivo."""
+    if p.suffix == '.pdf':
+        from pypdf import PdfReader
+        r = PdfReader(p)
+        return ' '.join(pg.extract_text() or '' for pg in r.pages) + str(r.metadata)
+    if p.suffix == '.pptx':
+        from pptx import Presentation
+        pr = Presentation(p)
+        parts = [sh.text_frame.text for sl in pr.slides for sh in sl.shapes if sh.has_text_frame]
+        parts += [sl.notes_slide.notes_text_frame.text for sl in pr.slides if sl.has_notes_slide]
+        return ' '.join(parts) + str(pr.core_properties.author) + str(pr.core_properties.last_modified_by)
+    if p.suffix == '.docx':
+        from docx import Document
+        d = Document(p)
+        return ' '.join([x.text for x in d.paragraphs] + [c.text for t in d.tables for row in t.rows for c in row.cells]
+                        + [str(d.core_properties.author), str(d.core_properties.last_modified_by)])
+    return p.read_text(encoding='utf-8', errors='ignore')
+
+
 def check_anonymous():
     """Falla si algún apellido o nombre del equipo aparece en la copia pública (incluidos PDF)."""
     from pypdf import PdfReader
@@ -44,9 +66,8 @@ def check_anonymous():
     pattern = re.compile(r'\b(' + '|'.join(sorted(tokens)) + r')\b', re.I)
     found = {}
     for p in DEST.rglob('*'):
-        if p.is_file() and '.git' not in p.parts and p.suffix not in ('.mp4', '.png'):
-            text = (' '.join(pg.extract_text() for pg in PdfReader(p).pages) + str(PdfReader(p).metadata)
-                    if p.suffix == '.pdf' else p.read_text(encoding='utf-8', errors='ignore'))
+        if p.is_file() and '.git' not in p.parts and p.suffix not in ('.mp4', '.png', '.xlsx'):
+            text = read_text(p)
             hits = set(pattern.findall(text))
             if hits:
                 found[p.relative_to(DEST).as_posix()] = hits
@@ -74,8 +95,10 @@ def main():
         shutil.copyfile(ROOT / rel, DEST / rel)
     if args.informes:
         source = ROOT / 'entregables' / ('publico' if args.anonimo else '.')
+        (DEST / 'entregables').mkdir(exist_ok=True)
         for name in REPORTS:
-            shutil.copyfile(source / name, DEST / 'entregables' / name)
+            origen = source / name if (source / name).exists() else ROOT / 'entregables' / name
+            shutil.copyfile(origen, DEST / 'entregables' / name)
     team_file = DEST / 'data' / 'equipo.json'
     team = json.loads(team_file.read_text(encoding='utf-8'))
     if args.anonimo:

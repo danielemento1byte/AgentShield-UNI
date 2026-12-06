@@ -173,13 +173,10 @@ def body_pages(pdf: Path, start_marker: str | None, end_marker: str) -> tuple[in
 
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
-    if PUBLIC:
-        print(M.to_pdf([report(), article()]))
-        raise SystemExit
     B = blocks()
     files = [report(), article(),
              simple(read('protocolo.md'), '02_Protocolo_investigacion.docx', B),
-             simple(read('guion.md'), '06_Guion_12min_y_defensa.docx', B),
+             simple(read(('publico/' if PUBLIC else '') + 'guion.md'), '06_Guion_12min_y_defensa.docx', B),
              simple(read('guia_defensa.md'), '07_Guia_defensa_y_30_preguntas.docx', B),
              simple(read('cumplimiento.md'), '09_Matriz_cumplimiento.docx', B)]
     pages = M.to_pdf(files)
