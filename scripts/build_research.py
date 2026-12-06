@@ -103,7 +103,7 @@ def excel(path: Path):
     q.append(['', 'Escala: 0 = ausente, 1 = parcial, 2 = adecuado. Valoración preliminar sobre el resumen.'])
     s = wb.create_sheet('Seminales y normas')
     sheet(s, ['Referencia (APA 7)', 'Uso'],
-          [[R.apa(k), u] for k, _, u in R.SEMINAL] + [[R.apa(k), 'Marco normativo / técnico'] for k in R.GREY], [110, 55])
+          [[R.apa(k).replace('*', ''), u] for k, _, u in R.SEMINAL] + [[R.apa(k).replace('*', ''), 'Marco normativo / técnico'] for k in R.GREY], [110, 55])
     n = prisma_numbers()
     b = wb.create_sheet('Búsqueda')
     sheet(b, ['Base', 'Ecuación', 'Total reportado', 'Recuperados', 'Fecha'],

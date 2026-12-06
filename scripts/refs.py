@@ -79,7 +79,7 @@ def apa(key: str) -> str:
     if key in GREY:
         a, y, t, url = GREY[key]
         suffix = {'owasp01': 'a', 'owasp06': 'b'}.get(key, '')
-        return f'{a.rstrip(".")}. ({y}{suffix}). {t}. {url}'
+        return f'{a.rstrip(".")}. ({y}{suffix}). *{t}*. {url}'
     m = meta(key)
     au = [f'{f}, {i}'.strip(', ') for f, i in map(_split, m['authors'])]
     if len(au) > 20:
@@ -90,22 +90,25 @@ def apa(key: str) -> str:
     else:
         authors = au[0]
     venue = m['venue'] or m['publisher']
-    extra = ''
-    if m.get('volume'):
-        extra += f", {m['volume']}" + (f"({m['issue']})" if m.get('issue') else '')
-    if m.get('page'):
-        extra += f", {m['page'].replace('-', '–')}"
+    pages = (m.get('page') or '').replace('-', '–')
     title = ' '.join(m['title'].split())
-    return f'{authors.rstrip(".")}. ({m["year"]}). {title}. {venue}{extra}. https://doi.org/{DOI[key]}'
+    if m.get('type') == 'journal-article':
+        source = f"*{venue}*" + (f", *{m['volume']}*" if m.get('volume') else '') +             (f"({m['issue']})" if m.get('issue') else '') + (f", {pages}" if pages else '')
+    else:  # actas de congreso (APA 7)
+        source = f"En *{venue}*" + (f" (pp. {pages})" if pages else '')
+    return f'{authors.rstrip(".")}. ({m["year"]}). {title}. {source}. https://doi.org/{DOI[key]}'
 
 
 def ieee(key: str) -> str:
     if key in GREY:
         _, y, t, url = GREY[key]
-        return f'{GREY_IEEE_AUTHORS[key]}, "{t}," {y}. [En línea]. Disponible: {url}'
+        return f'{GREY_IEEE_AUTHORS[key]}, *{t}*, {y}. [En línea]. Disponible: {url}'
     m = meta(key)
     au = [f'{i} {f}'.strip() for f, i in map(_split, m['authors'])]
     authors = au[0] + ' et al.' if len(au) > 6 else (', '.join(au[:-1]) + ' y ' + au[-1] if len(au) > 1 else au[0])
-    extra = ''.join([f", vol. {m['volume']}" if m.get('volume') else '', f", n.º {m['issue']}" if m.get('issue') else '',
-                     f", pp. {m['page']}" if m.get('page') else ''])
-    return f'{authors}, "{" ".join(m["title"].split())}," {m["venue"] or m["publisher"]}{extra}, {m["year"]}, doi: {DOI[key]}.'
+    title, venue = ' '.join(m['title'].split()), m['venue'] or m['publisher']
+    pages = f", pp. {m['page'].replace('-', '–')}" if m.get('page') else ''
+    if m.get('type') == 'journal-article':  # IEEE: revista, vol., n.º, pp., año
+        vol = (f", vol. {m['volume']}" if m.get('volume') else '') + (f", n.º {m['issue']}" if m.get('issue') else '')
+        return f'{authors}, "{title}," *{venue}*{vol}{pages}, {m["year"]}, doi: {DOI[key]}.'
+    return f'{authors}, "{title}," en *{venue}*, {m["year"]}{pages}, doi: {DOI[key]}.'

@@ -102,7 +102,7 @@ def main():
     team_file = DEST / 'data' / 'equipo.json'
     team = json.loads(team_file.read_text(encoding='utf-8'))
     if args.anonimo:
-        team['integrantes'] = [TEAM_ALIAS]
+        team = {'integrantes': [TEAM_ALIAS], 'repo': team.get('repo', '')}  # sin oradores ni docente
         team_file.write_text(json.dumps(team, ensure_ascii=False, indent=1), encoding='utf-8')
     readme = (DEST / 'README.md').read_text(encoding='utf-8')
     if args.anonimo:

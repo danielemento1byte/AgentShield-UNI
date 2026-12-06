@@ -17,7 +17,6 @@ from agentshield.roles import attack  # noqa: E402
 from agentshield.security import PROFILES, LEVELS, SENSITIVE, tools_of, check  # noqa: E402
 from agentshield import discrete as D  # noqa: E402
 from agentshield.fsm import DELTA, F  # noqa: E402
-from agentshield.neural_view import parse_model_info, neural_dot, layout_notes  # noqa: E402
 
 LEVEL_TEXT = {'C0': 'Línea base: esquema y sandbox', 'C1': '+ mínimo privilegio de herramientas',
               'C2': '+ lista permitida de recursos y canary', 'C3': '+ aprobación humana'}
@@ -268,11 +267,5 @@ with tabs[5]:
 **Qué es controlado:** datos ficticios, buzón local y, en el benchmark, un revisor humano *simulado ideal* para C3.
 **Límite:** una demostración aislada no prueba seguridad; las conclusiones provienen del corpus congelado y su estadística.''')
     st.table([{'Nivel': lv, 'Control': LEVEL_TEXT[lv]} for lv in LEVELS])
-    with st.expander('Esquema ilustrativo del modelo (no son activaciones reales)'):
-        if models:
-            try:
-                info = parse_model_info(Ollama(timeout=10).model_info(model), model)
-                st.caption(layout_notes(info))
-                st.graphviz_chart(neural_dot(info), width='stretch')
-            except (OllamaError, ValueError, TypeError) as exc:
-                st.caption(str(exc))
+    st.markdown('**API REST (FastAPI):** el mismo gateway se expone como servicio. Inicia con '
+                '`uvicorn agentshield.api:app --app-dir src` y abre `/docs` para probar `POST /v1/decide`.')

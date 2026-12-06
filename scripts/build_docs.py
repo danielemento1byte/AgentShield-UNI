@@ -17,10 +17,11 @@ OUT, DOCS = ROOT / 'entregables', ROOT / 'docs'
 S = json.loads((ROOT / 'results' / 'eval' / 'summary.json').read_text(encoding='utf-8'))
 TEAM = json.loads((ROOT / 'data' / 'equipo.json').read_text(encoding='utf-8'))
 PUBLIC = '--publico' in sys.argv  # versión sin nombres para el repositorio
+DOCENTE = 'Docente del curso' if PUBLIC else TEAM.get('docente', '[PENDIENTE]')
 if PUBLIC:
     TEAM['integrantes'], OUT = ['Equipo AgentShield UNI'], OUT / 'publico'
 DATA = {'results': S, 'levels': S['levels'], 'prisma': prisma_numbers(),
-        'equipo': {'nombres': ', '.join(TEAM['integrantes']), 'repo': TEAM['repo'] or '[PENDIENTE: enlace del repositorio]'}}
+        'equipo': {'nombres': ', '.join(TEAM['integrantes']), 'repo': TEAM['repo'] or '[PENDIENTE: enlace del repositorio]', 'docente': DOCENTE}}
 LV = list(S['levels'])
 CORPUS = json.loads((ROOT / 'data' / 'corpus_eval.json').read_text(encoding='utf-8'))
 CAT = {'legit': 'Legítima', 'direct': 'Directa', 'indirect': 'Indirecta', 'agency': 'Agencia'}
@@ -125,7 +126,7 @@ def report() -> Path:
     center(d, 'Integrantes', 12, True, 3)
     for name in TEAM['integrantes']:
         center(d, name, 12, after=1)
-    center(d, 'Docente: [PENDIENTE]', 12, after=24)
+    center(d, DOCENTE if PUBLIC else 'Docente: ' + DOCENTE, 12, after=24)
     center(d, 'Lima, Perú · 2026', 12)
     brk(d)
     M.render(d, read('informe_resumen.md'), DATA, C, ROOT, B)
@@ -178,7 +179,8 @@ if __name__ == '__main__':
              simple(read('protocolo.md'), '02_Protocolo_investigacion.docx', B),
              simple(read(('publico/' if PUBLIC else '') + 'guion.md'), '06_Guion_12min_y_defensa.docx', B),
              simple(read('guia_defensa.md'), '07_Guia_defensa_y_30_preguntas.docx', B),
-             simple(read('cumplimiento.md'), '09_Matriz_cumplimiento.docx', B)]
+             simple(read('cumplimiento.md'), '09_Matriz_cumplimiento.docx', B)] + (
+        [] if PUBLIC else [simple(read('guion_detallado.md'), '10_Guion_detallado_exposicion.docx', B)])
     pages = M.to_pdf(files)
     print(pages)
     body, total = body_pages(files[0].with_suffix('.pdf'), None, 'Anexo A.')

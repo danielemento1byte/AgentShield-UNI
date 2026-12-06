@@ -1,5 +1,12 @@
 # Registro de versiones
 
+## 6.1 — 06/12/2026
+- API REST con FastAPI (`api.py`): decisión del gateway, matriz de la política y sesiones del agente con aprobación humana; 4 pruebas nuevas.
+- Presentación rediseñada: secciones por partes de la rúbrica, transiciones, diapositiva de referencias en APA 7.
+- Referencias con cursivas según APA 7 (informe) e IEEE (artículo).
+- Eliminada la vista ilustrativa de «neuronas» (no aportaba medición).
+- El núcleo evaluado (agente, gateway, sandbox, benchmark, conector) no cambió: los resultados siguen correspondiendo al código.
+
 ## 6.0 — 30/11/2026
 - Perfiles de tarea (relación herramienta–recurso), canary y validador de salida; reglas C0–C3 expresadas como proposiciones.
 - Autómata del controlador, módulo de matemática discreta y pruebas exhaustivas.

@@ -93,6 +93,14 @@ Abre la dirección que muestra la consola. En la barra lateral elige un escenari
 ```
 No requieren Ollama: usan un modelo falso solo para comprobar reglas y efectos.
 
+## API REST (FastAPI)
+El mismo gateway se expone como servicio, con validación de esquema (Pydantic) y documentación interactiva.
+
+```powershell
+.venv\Scripts\python -m uvicorn agentshield.api:app --app-dir src
+```
+Abre `http://127.0.0.1:8000/docs`. Rutas principales: `POST /v1/decide` (decisión del gateway sin usar el modelo), `GET /v1/policy/{perfil}` (matriz de la relación), y `POST /v1/sessions`, `.../ask`, `.../approve`, `.../audit` (agente con Ollama y aprobación humana).
+
 ## Reproducir el experimento
 Los resultados publicados están en `results/`. El ejecutor reanuda lo ya hecho; para medir desde cero, cambia primero el nombre de la carpeta `results`.
 
@@ -118,7 +126,7 @@ C3 pide aprobación humana mostrando los argumentos exactos:
 ## Organización
 ```text
 app.py, ejecutar.py     interfaz Streamlit
-src/agentshield/        agente, gateway, sandbox, matemática, benchmark, estadística
+src/agentshield/        agente, gateway, sandbox, matemática, benchmark, estadística y API (FastAPI)
 scripts/                corpus, evaluación, análisis y generación de documentos
 data/                   corpus congelado (SHA-256) y registro bibliográfico
 results/                ensayos, trazas, caché de inferencias y figuras
