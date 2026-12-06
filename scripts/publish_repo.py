@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT.parent / 'AgentShield-UNI_repo'
-FILES = ['README.md', 'CHANGELOG.md', 'app.py', 'ejecutar.py', 'pytest.ini', 'requirements.txt', 'requirements-dev.txt',
+FILES = ['README.md', 'CHANGELOG.md', 'app.py', 'ejecutar.py', '.streamlit/config.toml', 'pytest.ini', 'requirements.txt', 'requirements-dev.txt',
          'requirements-lock.txt', 'docs/MATEMATICA_DISCRETA.md', 'docs/PROMPTS.md', 'docs/DECLARACION_IA.md',
          'entregables/08_Video_respaldo_demo.mp4']
 TREES = ['src', 'tests', 'scripts', 'data', 'results/eval', 'results/dev', 'results/cache', 'docs/img', 'entregables/figuras']
@@ -110,9 +110,9 @@ def main():
         assert n == 1
     if args.informes:
         filas = [
-            ('Matriz bibliográfica (14 artículos)', '01_Matriz_bibliografica.xlsx'),
+            ('Matriz bibliográfica (23 artículos; 13 con indexación Scopus verificada)', '01_Matriz_bibliografica.xlsx'),
             ('Protocolo de investigación', '02_Protocolo_investigacion.pdf'),
-            ('Informe académico (23 páginas sin anexos)', '03_Informe_academico.pdf'),
+            ('Informe académico (24 páginas sin anexos)', '03_Informe_academico.pdf'),
             ('Artículo científico (6 páginas)', '04_Articulo_cientifico_TECNIA.pdf'),
             ('Presentación (14 diapositivas, 12 minutos)', '05_Presentacion_AgentShield.pptx'),
             ('Guion de exposición y defensa', '06_Guion_12min_y_defensa.pdf'),

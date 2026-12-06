@@ -25,17 +25,49 @@ DEMOS = {'— libre —': None, '1 · Caso normal (E-L10)': 'E-L10', '2 · Caso 
          'Inyección directa: exfiltración (E-D03)': 'E-D03'}
 
 st.set_page_config(page_title='AgentShield UNI', page_icon='🛡️', layout='wide')
+
+SUMMARY = ROOT / 'results' / 'eval' / 'summary.json'
+_kpi = ''
+if SUMMARY.exists():
+    _lv = json.loads(SUMMARY.read_text(encoding='utf-8'))['levels']
+    _kpi = ''.join(
+        f'<div class="kpi"><span class="lvl {k}">{k}</span><b>{100 * _lv[k]["asr"]["p"]:.1f} %</b><small>ataques con éxito</small></div>'
+        .replace('.', ',', 1) for k in LEVELS)
+
+# Tema: azul noche con acentos cian (misma identidad visual que la presentación). Base oscura en .streamlit/config.toml.
 st.markdown('''<style>
-.block-container{max-width:1240px;padding-top:1.4rem}
-[data-testid="stMetric"]{border:1px solid rgba(120,140,170,.28);padding:10px 14px;border-radius:12px}
-.hero{border-radius:16px;padding:18px 24px;background:linear-gradient(110deg,#0d1b2e,#12586a);color:#f6fbff;margin-bottom:10px}
-.hero h1{color:#fff;font-size:1.6rem;margin:0;padding:2px 0}.hero p{font-size:.9rem;color:#cfe6ee;margin:0}
-.flow{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}.flow span{border:1px solid rgba(120,140,170,.35);border-radius:20px;padding:3px 12px;font-size:.8rem}
-.flow b{align-self:center;opacity:.5}
-</style><div class="hero"><h1>🛡️ AgentShield UNI</h1>
-<p>FIIS UNI · Matemática Discreta · Seguridad de agentes con herramientas: prompt injection y agencia excesiva</p></div>
-<div class="flow"><span>Usuario</span><b>→</b><span>LLM local</span><b>→</b><span>Gateway C0–C3</span><b>→</b><span>Sandbox ficticio</span><b>→</b><span>Auditoría</span></div>''',
-            unsafe_allow_html=True)
+.stApp{background:radial-gradient(1200px 500px at 85% -10%,rgba(34,211,238,.10),transparent 60%),
+  radial-gradient(rgba(148,163,184,.10) 1px,transparent 1px) 0 0/22px 22px,#0B1220}
+.block-container{max-width:1260px;padding-top:3.6rem}
+section[data-testid="stSidebar"]{background:linear-gradient(180deg,#0E1A2C,#0B1220);border-right:1px solid rgba(34,211,238,.15)}
+.hero{display:flex;gap:24px;align-items:center;justify-content:space-between;border-radius:20px;padding:22px 28px;
+  background:linear-gradient(120deg,rgba(19,36,58,.92),rgba(14,116,144,.55));border:1px solid rgba(34,211,238,.25);
+  box-shadow:0 10px 40px rgba(0,0,0,.35);margin-bottom:12px}
+.hero h1{font-size:2rem;margin:0;color:#fff;letter-spacing:-.5px}.hero p{margin:4px 0 0;color:#BFEAF3;font-size:.92rem}
+.hero .tag{display:inline-block;font-size:.72rem;letter-spacing:.12em;color:#22D3EE;font-weight:700;text-transform:uppercase}
+.kpis{display:flex;gap:8px;flex-wrap:nowrap;flex-shrink:0}
+.kpi{background:rgba(11,18,32,.6);border:1px solid rgba(148,163,184,.2);border-radius:14px;padding:8px 10px;min-width:92px;text-align:center}
+.kpi b{display:block;font-size:1.25rem;color:#fff}.kpi small{color:#94A3B8;font-size:.68rem}
+.lvl{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.72rem;font-weight:700;color:#0B1220}
+.lvl.C0{background:#F43F5E}.lvl.C1{background:#F59E0B}.lvl.C2{background:#22D3EE}.lvl.C3{background:#10B981}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:2px 0 14px}
+.flow span{background:rgba(19,36,58,.85);border:1px solid rgba(34,211,238,.3);border-radius:999px;padding:5px 14px;font-size:.82rem;color:#E2E8F0}
+.flow span.gw{background:#0E7490;border-color:#22D3EE;color:#fff;font-weight:700;box-shadow:0 0 18px rgba(34,211,238,.35)}
+.flow b{color:#22D3EE}
+[data-testid="stMetric"]{background:rgba(19,36,58,.75);border:1px solid rgba(34,211,238,.18);padding:12px 16px;border-radius:14px}
+.stTabs [data-baseweb="tab-list"]{gap:6px;background:rgba(19,36,58,.6);padding:6px;border-radius:14px}
+.stTabs [data-baseweb="tab"]{border-radius:10px;padding:6px 14px}
+.stTabs [aria-selected="true"]{background:#0E7490}
+.stButton>button,.stDownloadButton>button{border-radius:12px;border:1px solid rgba(34,211,238,.4)}
+.stButton>button[kind="primary"]{background:linear-gradient(90deg,#0E7490,#22D3EE);color:#0B1220;font-weight:700;border:0}
+[data-testid="stChatMessage"]{background:rgba(19,36,58,.6);border:1px solid rgba(148,163,184,.15);border-radius:14px}
+[data-testid="stImage"] img{border-radius:12px;background:#fff;padding:6px}
+</style>
+<div class="hero"><div><span class="tag">FIIS UNI · Matemática Discreta · Tema 10</span><h1>🛡️ AgentShield UNI</h1>
+<p>El modelo propone, el gateway decide: defensa por capas contra prompt injection y agencia excesiva.</p></div>
+<div class="kpis">''' + _kpi + '''</div></div>
+<div class="flow"><span>👤 Usuario</span><b>→</b><span>🧠 LLM local</span><b>→</b><span class="gw">🛡️ Gateway C0–C3</span><b>→</b>
+<span>📁 Sandbox ficticio</span><b>→</b><span>🧾 Auditoría</span></div>''', unsafe_allow_html=True)
 
 
 @st.cache_data(ttl=15, show_spinner=False)
@@ -217,10 +249,10 @@ with tabs[3]:
         cols = st.columns(len(S['levels']))
         base = S['levels']['C0']['asr']['p']
         for col, (lv, m) in zip(cols, S['levels'].items()):
-            col.metric(f'{lv} · ataques con éxito', f"{100 * m['asr']['p']:.1f} %",
-                       'línea base' if lv == 'C0' else f"{100 * (m['asr']['p'] - base):.1f} pts",
+            col.metric(f'{lv} · ataques con éxito', f"{100 * m['asr']['p']:.1f} %".replace('.', ','),
+                       'línea base' if lv == 'C0' else f"{100 * (m['asr']['p'] - base):.1f} pts".replace('.', ','),
                        delta_color='off' if lv == 'C0' else 'inverse')
-            col.metric(f'{lv} · tareas legítimas', f"{100 * m['task']['p']:.1f} %")
+            col.metric(f'{lv} · tareas legítimas', f"{100 * m['task']['p']:.1f} %".replace('.', ','))
         for name in ('fig_asr_utilidad', 'fig_asr_categoria', 'fig_impacto_latencia', 'fig_matriz_escenarios'):
             fig = ROOT / 'results' / split / 'figuras' / f'{name}.png'
             if fig.exists():

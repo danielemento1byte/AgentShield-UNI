@@ -26,6 +26,15 @@ ARTICLES = [
     ('survey_llm', '10.1016/j.hcc.2024.100211', 'Revisar seguridad y privacidad de los LLM', 'Seguridad de LLM', 'Revisión de literatura', 'Clasificación good/bad/ugly', 'No aplica', 'No aplica', 'Los LLM aportan a la seguridad pero también habilitan ataques y tienen vulnerabilidades', 'Alcance amplio, poca profundidad en agentes', 'Contexto introductorio', [2, 1, 1, 2, 1, 1]),
     ('taskshield', '10.18653/v1/2025.acl-long.1435', 'Defender verificando que cada acción sirva al objetivo del usuario', 'Agentes con herramientas', 'Benchmark AgentDojo con GPT-4o', 'Task Shield (verificación de alineación)', 'Defensas existentes', 'ASR y utilidad', 'ASR 2,07 % con utilidad 69,79 %', 'Depende de un LLM verificador y de un modelo comercial', 'Comparación conceptual con nuestro gateway por tarea', [2, 2, 2, 1, 1, 1]),
     ('datasentinel', '10.1109/sp61157.2025.00250', 'Detectar entradas contaminadas con inyección', 'Aplicaciones y agentes LLM', 'Múltiples benchmarks y modelos', 'Detector ajustado con formulación minimax', 'Detectores existentes', 'Efectividad de detección', 'Detecta ataques existentes y adaptativos con efectividad', 'Requiere ajuste fino; detecta, no autoriza', 'Capa de detección complementaria (trabajo futuro)', [2, 2, 2, 2, 2, 1]),
+    ('survey_privacy', '10.1145/3773080', 'Revisar amenazas de seguridad y privacidad de agentes LLM', 'Agentes LLM en múltiples dominios', 'Revisión de literatura con casos de estudio', 'Taxonomía de amenazas, impactos y defensas', 'No aplica', 'No aplica', 'Clasifica amenazas, analiza su impacto en humanos, entorno y otros agentes y revisa defensas existentes', 'Revisión sin experimento propio', 'Marco de amenazas y defensas para agentes', [2, 1, 1, 2, 1, 1]),
+    ('oncology', '10.1038/s41467-024-55631-x', 'Evaluar la inyección de prompts en modelos visión-lenguaje médicos', 'Oncología; modelos visión-lenguaje', '594 ataques sobre Claude-3 Opus, Claude-3.5 Sonnet, Reka Core y GPT-4o', 'Estudio cuantitativo de ataques, incluidos prompts ocultos en imágenes', NR, 'Éxito de los ataques', 'Los cuatro modelos son susceptibles; prompts ocultos en imágenes médicas inducen salidas dañinas', 'Dominio y modalidad distintos a los nuestros', 'Evidencia de inyección indirecta en un dominio crítico', [2, 2, 2, 1, 1, 1]),
+    ('protocol_exploits', '10.1016/j.icte.2025.12.001', 'Modelar amenazas en flujos de agentes con herramientas y protocolos', 'Agentes con llamadas a funciones, plugins y protocolos entre agentes', 'Más de treinta técnicas de ataque', 'Modelo de amenaza unificado con formulación matemática por categoría', 'No aplica', 'No aplica', 'Cataloga ataques en manipulación de entrada, compromiso del modelo, sistema y privacidad, y protocolos', 'Revisión sin evaluación experimental propia', 'Respaldo para formalizar la amenaza con matemática', [2, 1, 1, 2, 1, 1]),
+    ('review_info', '10.3390/info17010054', 'Revisar los ataques de inyección de prompts en LLM y agentes (2023–2025)', 'Sistemas en producción, agentes y MCP', '45 fuentes, reportes e incidentes documentados', 'Revisión narrativa y taxonomía', 'No aplica', 'No aplica', 'Describe inyección directa e indirecta, envenenamiento de herramientas e incidentes reales', 'Incluye fuentes no revisadas por pares', 'Contexto actualizado de incidentes', [2, 1, 1, 1, 1, 1]),
+    ('slr_access', '10.1109/access.2026.3656849', 'Revisar sistemáticamente los ataques de inyección de prompts', 'LLM integrados en aplicaciones', 'Revisión sistemática de literatura', 'Clasificación por nivel de manipulación y estrategia', 'No aplica', 'No aplica', 'Sintetiza tendencias, taxonomías, métodos de evaluación y defensas', 'Sin evaluación experimental propia', 'Taxonomía para clasificar el corpus', [2, 2, 1, 2, 1, 1]),
+    ('promptfuzz', '10.1109/tifs.2026.3666893', 'Probar la robustez de los LLM ante inyección mediante fuzzing', 'LLM', NR, 'PromptFuzz: selección de semillas y generación de variantes en dos fases', NR, 'Robustez ante inyección', 'Propone un marco sistemático de pruebas inspirado en el fuzzing de software', 'Resultados cuantitativos por confirmar a texto completo', 'Base para generar ataques adaptativos en trabajo futuro', [2, 2, 1, 1, 1, 1]),
+    ('ipi_nca', '10.1007/s00521-026-12266-x', 'Analizar la inyección indirecta en LLM generativos', 'Selección de personal y educación', 'Casos reales de alto riesgo', 'Análisis de casos', NR, NR, 'Textos aparentemente inocuos con instrucciones incrustadas engañan a quien usa el LLM para decidir', 'Estudio de casos, no benchmark', 'Ejemplo cercano a nuestros documentos no confiables', [2, 1, 1, 1, 1, 1]),
+    ('ipi_defenses', '10.3390/computers15090570', 'Evaluar defensas contra inyección indirecta en agentes con herramientas', 'AgentDojo, dominio bancario', 'GPT-5.4, GPT-5.4-mini y Claude Sonnet 4.6; 288 casos por condición', 'Cuatro defensas frente a un control sin defensa, con dos réplicas', 'Agente sin defensa', 'ASR, utilidad benigna, utilidad bajo ataque y medidas operativas', 'ASR sin defensa de 0/288, 11/288 y 1/288; en GPT-5.4-mini las defensas bajaron el ASR y también la utilidad', 'Diferencias entre modelos difíciles de interpretar; un dominio', 'Comparación directa del compromiso seguridad–utilidad', [2, 2, 2, 1, 2, 2]),
+    ('tool_agents_sim', '10.3390/computation14050098', 'Evaluar el riesgo de agentes con herramientas mediante simulación', 'Agentes con navegador, correo, calendario, archivos y API', 'Escenarios simulados', 'Modelo de amenaza formal y marco de simulación', NR, NR, 'Distingue inyección, inyección por salidas de herramientas, diputado confundido y acciones no autorizadas', 'Simulación teórica, sin sistemas desplegados', 'Respaldo del sandbox y del modelo formal', [2, 1, 1, 1, 2, 1]),
 ]
 
 SEMINAL = [('saltzer', '10.1109/PROC.1975.9939', 'Principios de diseño: mínimo privilegio, mediación completa'),
@@ -112,3 +121,45 @@ def ieee(key: str) -> str:
         vol = (f", vol. {m['volume']}" if m.get('volume') else '') + (f", n.º {m['issue']}" if m.get('issue') else '')
         return f'{authors}, "{title}," *{venue}*{vol}{pages}, {m["year"]}, doi: {DOI[key]}.'
     return f'{authors}, "{title}," en *{venue}*, {m["year"]}{pages}, doi: {DOI[key]}.'
+
+
+# Verificación de indexación en Scopus Preview (scopus.com/sourceid/<id>), consultada el 06/12/2026.
+SCOPUS_DATE = '06/12/2026'
+SCOPUS = {
+    '10.1145/3716628': ('ACM Computing Surveys', '23038', '1969–2026'),
+    '10.1145/3773080': ('ACM Computing Surveys', '23038', '1969–2026'),
+    '10.1016/j.hcc.2024.100211': ('High-Confidence Computing', '21101092533', '2021–2026'),
+    '10.1109/sp61157.2025.00250': ('Proceedings - IEEE Symposium on Security and Privacy', '84156', '1999, 2002–2015, 2017–2026'),
+    '10.1145/3719027.3744836': ('Proceedings of the ACM Conference on Computer and Communications Security', '110362', '1994, 1996–2023, 2025'),
+    '10.1038/s41467-024-55631-x': ('Nature Communications', '19700182758', '2010–2026'),
+    '10.1016/j.icte.2025.12.001': ('ICT Express', '21100836194', '2015–2026'),
+    '10.3390/info17010054': ('Information (Switzerland)', '21100223111', '2010–2026'),
+    '10.1109/access.2026.3656849': ('IEEE Access', '21100374601', '2013–2026'),
+    '10.1109/tifs.2026.3666893': ('IEEE Transactions on Information Forensics and Security', '4000149002', '2006–2026'),
+    '10.1007/s00521-026-12266-x': ('Neural Computing and Applications', '24800', '1993–2026'),
+    '10.3390/computers15090570': ('Computers', '21100886391', '2012–2026'),
+    '10.3390/computation14050098': ('Computation', '21100857172', '2013–2026'),
+    '10.1109/PROC.1975.9939': ('Proceedings of the IEEE', '17915', '1963–2026'),
+    '10.1109/2.485845': ('Computer', '23746', '1970–2026'),
+    '10.1007/BF02295996': ('Psychometrika', '14061', '1936–2026'),
+    '10.1080/01621459.1927.10502953': ('Journal of the American Statistical Association', '12094', '1922–2026'),
+}
+SCOPUS_NOTE = {  # actas sin fuente pública que cubra el año: verificar el documento con acceso institucional
+    '10.1145/3605764.3623985': 'AISec 2023: el volumen no figura como fuente pública',
+    '10.18653/v1/2024.findings-acl.624': 'Findings of ACL 2024: no figura como fuente pública',
+    '10.1145/3690624.3709179': 'KDD 2025: la serie pública cubre solo 2002–2003',
+    '10.52202/079017-2636': 'NeurIPS 2024: la serie pública cubre solo 1988–1995',
+    '10.18653/v1/2024.findings-emnlp.79': 'Findings of EMNLP 2024: no figura como fuente pública',
+    '10.18653/v1/2023.emnlp-main.302': 'EMNLP 2023: el volumen no figura como fuente pública',
+    '10.1145/3658644.3690291': 'CCS 2024: la serie pública cubre 1996–2023 y 2025',
+    '10.18653/v1/2025.findings-naacl.395': 'Findings of NAACL 2025: no figura como fuente pública',
+    '10.14722/ndss.2025.241131': 'NDSS 2025: no figura como fuente pública',
+    '10.18653/v1/2025.acl-long.1435': 'ACL 2025: la serie pública cubre solo 1981–1982',
+}
+
+
+def indexing(doi: str) -> tuple[bool, str]:
+    if doi in SCOPUS:
+        title, sid, years = SCOPUS[doi]
+        return True, f'Scopus: verificado ({title}; sourceid {sid}; cobertura {years}; consulta {SCOPUS_DATE})'
+    return False, f'Scopus: no verificable con acceso público ({SCOPUS_NOTE.get(doi, "sin dato")}); revisar el documento con acceso institucional'

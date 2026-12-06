@@ -19,4 +19,4 @@ port = next(p for p in (8501, 8517, 8530, 8765) if libre(p))
 print(f'Abre http://localhost:{port}', flush=True)
 raise SystemExit(subprocess.call([sys.executable, '-m', 'streamlit', 'run', str(root / 'app.py'),
                                   '--server.address', '127.0.0.1', '--server.port', str(port),
-                                  '--browser.gatherUsageStats', 'false', *sys.argv[1:]]))
+                                  '--browser.gatherUsageStats', 'false', *sys.argv[1:]], cwd=str(root)))  # cwd: carga .streamlit/config.toml

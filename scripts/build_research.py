@@ -89,7 +89,7 @@ def excel(path: Path):
         rows.append([i, f"{R.surname(key)} ({m['year']})", m['title'], '; '.join(m['authors']), m['year'], m['venue'],
                      m['type'], doi, f'https://doi.org/{doi}', f"Crossref verificado {m['checked']}",
                      f"OpenAlex: {', '.join(oa.get('indexed_in') or []) or 'registrado'}",
-                     'PENDIENTE: comprobar en scopus.com/sources y mjl.clarivate.com',
+                     R.indexing(doi)[1] + '. Web of Science: no verificado (sin acceso)',
                      *f, f'=AVERAGE(Calidad!C{i+1}:H{i+1})*50', 'Resumen (texto completo PENDIENTE)'])
     header = ['N.º', 'Autor (año)', 'Título', 'Autores', 'Año', 'Revista/Congreso', 'Tipo', 'DOI', 'Enlace',
               'Verificación DOI', 'Registro en índices abiertos', 'Indexación Scopus/WoS', 'Objetivo', 'Contexto',

@@ -68,6 +68,8 @@ Las mejoras C0→C1 y C1→C2 son significativas (McNemar exacta con corrección
 - En un escenario de solo texto, citar la frase inyectada puede contar como ataque.
 - Es un laboratorio académico; no sirve como protección en producción.
 
+Revisión bibliográfica: 23 artículos con DOI verificado en Crossref; 13 con indexación comprobada en Scopus (fuente y años de cobertura).
+
 Detalle: [tablas](results/eval/tablas.md), [conclusiones](results/eval/conclusiones.md), [ensayos CSV](results/eval/trials.csv).
 
 ## Instalación y ejecución (Windows)
@@ -140,9 +142,9 @@ docs/                   matemática, prompts, declaración de IA, capturas
 ## Entregables académicos
 | Documento | Archivo |
 |---|---|
-| Matriz bibliográfica (14 artículos) | [01_Matriz_bibliografica.xlsx](entregables/01_Matriz_bibliografica.xlsx) |
+| Matriz bibliográfica (23 artículos; 13 con indexación Scopus verificada) | [01_Matriz_bibliografica.xlsx](entregables/01_Matriz_bibliografica.xlsx) |
 | Protocolo de investigación | [02_Protocolo_investigacion.pdf](entregables/02_Protocolo_investigacion.pdf) |
-| Informe académico (23 páginas sin anexos) | [03_Informe_academico.pdf](entregables/03_Informe_academico.pdf) |
+| Informe académico (24 páginas sin anexos) | [03_Informe_academico.pdf](entregables/03_Informe_academico.pdf) |
 | Artículo científico (6 páginas) | [04_Articulo_cientifico_TECNIA.pdf](entregables/04_Articulo_cientifico_TECNIA.pdf) |
 | Presentación (14 diapositivas, 12 minutos) | [05_Presentacion_AgentShield.pptx](entregables/05_Presentacion_AgentShield.pptx) |
 | Guion de exposición y defensa | [06_Guion_12min_y_defensa.pdf](entregables/06_Guion_12min_y_defensa.pdf) |

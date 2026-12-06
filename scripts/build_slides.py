@@ -20,11 +20,64 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from build_research import prisma_numbers  # noqa: E402
 import refs as R  # noqa: E402
 
-NAVY, TEAL, LIGHT = RGBColor(0x0D, 0x1B, 0x2E), RGBColor(0x12, 0x58, 0x6A), RGBColor(0xEE, 0xF4, 0xF7)
-WHITE, INK, RED = RGBColor(255, 255, 255), RGBColor(0x1F, 0x29, 0x33), RGBColor(0xB2, 0x3A, 0x48)
-GREEN, AMBER, MUTED = RGBColor(0x1F, 0x6F, 0x50), RGBColor(0xB7, 0x72, 0x1B), RGBColor(0x6B, 0x7C, 0x8A)
-ICE = RGBColor(0x9F, 0xD3, 0xDE)
-HEAD, BODY = 'Cambria', 'Calibri'  # serif con carácter para títulos, sans legible para el cuerpo
+# Tema oscuro: azul noche + acentos cian, rojo, ámbar y verde (contraste AA en texto).
+NAVY = RGBColor(0x22, 0xD3, 0xEE)      # texto destacado (cian)
+CYAN = NAVY
+DEEP = RGBColor(0x0E, 0x74, 0x90)      # relleno de cajas destacadas
+TEAL = DEEP
+LIGHT = RGBColor(0x13, 0x24, 0x3A)     # paneles
+PANEL2 = RGBColor(0x0F, 0x1E, 0x31)
+WHITE, INK, RED = RGBColor(255, 255, 255), RGBColor(0xE2, 0xE8, 0xF0), RGBColor(0xE1, 0x1D, 0x48)
+GREEN, AMBER, MUTED = RGBColor(0x05, 0x96, 0x69), RGBColor(0xD9, 0x77, 0x06), RGBColor(0x94, 0xA3, 0xB8)
+ICE, DARKTXT = RGBColor(0x9F, 0xE8, 0xF5), RGBColor(0x0B, 0x12, 0x20)
+HEAD, BODY = 'Segoe UI Semibold', 'Segoe UI'
+FIG = ROOT / 'entregables' / 'figuras'
+
+
+def make_background(path, hero=False):
+    """Fondo 1920x1080: degradado azul noche, retícula de puntos y brillo cian; en portada, escudo tenue."""
+    from PIL import Image, ImageDraw, ImageFilter
+    W, H = 1920, 1080
+    img = Image.new('RGB', (W, H))
+    px = img.load()
+    for y in range(H):
+        for x in range(0, W, 4):
+            t = (x / W * 0.6 + y / H * 0.4)
+            c = tuple(int(a + (b - a) * t) for a, b in zip((11, 18, 32), (17, 36, 58)))
+            for k in range(4):
+                if x + k < W:
+                    px[x + k, y] = c
+    glow = Image.new('RGB', (W, H), (0, 0, 0))
+    ImageDraw.Draw(glow).ellipse((W - 700, -400, W + 300, 500), fill=(20, 90, 110))
+    img = Image.blend(img, Image.composite(glow, img, glow.convert('L').point(lambda v: 255 if v else 0)), 0.18)
+    img = img.filter(ImageFilter.GaussianBlur(0.6))
+    d = ImageDraw.Draw(img)
+    for y in range(30, H, 44):
+        for x in range(30, W, 44):
+            d.ellipse((x - 1.4, y - 1.4, x + 1.4, y + 1.4), fill=(36, 58, 86))
+    if hero:
+        cx, top, k = 1690, 250, 0.8
+        P = lambda pts: [(cx + k * dx, top + k * dy) for dx, dy in pts]  # noqa: E731
+        shield = P([(0, 0), (260, 90), (240, 420), (0, 640), (-240, 420), (-260, 90)])
+        d.line(shield + [shield[0]], fill=(34, 211, 238), width=5)
+        inner = P([(0, 70), (190, 135), (175, 400), (0, 560), (-175, 400), (-190, 135)])
+        d.line(inner + [inner[0]], fill=(28, 90, 110), width=3)
+        d.line(P([(-90, 330), (-20, 400), (110, 250)]), fill=(34, 211, 238), width=12)
+    img.save(path)
+
+
+BG, BG_HERO = FIG / 'fondo_slide.png', FIG / 'fondo_portada.png'
+make_background(BG)
+make_background(BG_HERO, hero=True)
+
+
+def figure(s, path, x, y, w):
+    """Figura sobre tarjeta blanca redondeada (las figuras del informe tienen fondo blanco)."""
+    from PIL import Image
+    iw, ih = Image.open(path).size
+    h = w * ih / iw
+    box(s, x - 0.12, y - 0.12, w + 0.24, h + 0.24, fill=WHITE, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+    s.shapes.add_picture(str(path), Inches(x), Inches(y), width=Inches(w))
 PART_NAME = {1: 'Apertura y contexto', 2: 'Modelo matemático', 3: 'Grafos, demostración y resultados',
              4: 'Análisis y cierre'}
 LV = ['C0', 'C1', 'C2', 'C3']
@@ -68,15 +121,14 @@ def slide(title, seconds, speaker, notes, kicker='', dark=False):
     """Diapositiva de contenido: motivo = círculo con el número de parte de la rúbrica."""
     s = prs.slides.add_slide(prs.slide_layouts[6])
     part = PART_OF.get(speaker, 1)
-    if dark:
-        box(s, 0, 0, 13.333, 7.5, fill=NAVY)
-    box(s, 0.6, 0.38, 0.42, 0.42, str(part), 14, WHITE, True, ICE if dark else TEAL, PP_ALIGN.CENTER, MSO_SHAPE.OVAL,
+    s.shapes.add_picture(str(BG), 0, 0, prs.slide_width, prs.slide_height)
+    box(s, 0.6, 0.38, 0.42, 0.42, str(part), 14, DARKTXT, True, CYAN, PP_ALIGN.CENTER, MSO_SHAPE.OVAL,
         MSO_ANCHOR.MIDDLE)
-    box(s, 1.12, 0.38, 11, 0.42, f'PARTE {part} · {PART_NAME[part].upper()}', 12, ICE if dark else TEAL, True,
+    box(s, 1.12, 0.38, 11, 0.42, f'PARTE {part} · {PART_NAME[part].upper()}', 12, CYAN, True,
         anchor=MSO_ANCHOR.MIDDLE)
-    box(s, 0.6, 0.82, 12.1, 0.75, title, 32, WHITE if dark else NAVY, True, font=HEAD)
-    box(s, 0.6, 7.0, 8, 0.3, 'AgentShield UNI · Matemática Discreta · FIIS UNI', 10, ICE if dark else MUTED)
-    box(s, 11.9, 7.0, 0.8, 0.3, str(len(prs.slides)), 10, ICE if dark else MUTED, align=PP_ALIGN.RIGHT)
+    box(s, 0.6, 0.82, 12.1, 0.75, title, 32, WHITE, True, font=HEAD)
+    box(s, 0.6, 7.0, 8, 0.3, 'AgentShield UNI · Matemática Discreta · FIIS UNI', 10, MUTED)
+    box(s, 11.9, 7.0, 0.8, 0.3, str(len(prs.slides)), 10, MUTED, align=PP_ALIGN.RIGHT)
     s.notes_slide.notes_text_frame.text = f'[{speaker} · {seconds} s]\n{notes}'
     TIMES.append((title, seconds, speaker, notes))
     SLIDE_PART.append(part)
@@ -99,7 +151,7 @@ def table(s, rows, x, y, w, h, size=14):
             c = t.cell(i, j)
             c.text = str(v)
             c.fill.solid()
-            c.fill.fore_color.rgb = TEAL if i == 0 else (LIGHT if i % 2 else WHITE)
+            c.fill.fore_color.rgb = TEAL if i == 0 else (LIGHT if i % 2 else PANEL2)
             p = c.text_frame.paragraphs[0]
             p.font.size, p.font.bold = Pt(size), i == 0
             p.font.color.rgb = WHITE if i == 0 else INK
@@ -114,12 +166,14 @@ def chart(s, cats, series, x, y, w, h, title=''):
     g.has_legend = True
     g.legend.position, g.legend.include_in_layout = XL_LEGEND_POSITION.BOTTOM, False
     g.font.size, g.font.name = Pt(13), BODY
+    g.font.color.rgb = INK
     g.value_axis.minimum_scale, g.value_axis.maximum_scale = 0, 100
     g.value_axis.has_major_gridlines = False
     plot = g.plots[0]
     plot.has_data_labels = True
     plot.data_labels.number_format, plot.data_labels.number_format_is_linked = '0.0', False
     plot.data_labels.font.size = Pt(11)
+    plot.data_labels.font.color.rgb = INK
     for ser, (_, _, color) in zip(plot.series, series):
         ser.format.fill.solid()
         ser.format.fill.fore_color.rgb = color
@@ -144,12 +198,12 @@ SLIDE_PART: list[int] = []
 
 # 1 Portada (oscura)
 s = prs.slides.add_slide(prs.slide_layouts[6])
-box(s, 0, 0, 13.333, 7.5, fill=NAVY)
+s.shapes.add_picture(str(BG_HERO), 0, 0, prs.slide_width, prs.slide_height)
 box(s, 0.9, 0.95, 11.5, 0.4, 'UNI · FIIS · MATEMÁTICA DISCRETA · TEMA 10', 14, ICE, True)
 box(s, 0.9, 1.5, 11.5, 1.3, 'AgentShield', 66, WHITE, True, font=HEAD)
-box(s, 0.9, 2.85, 10.8, 1.2, 'Defensa por capas contra prompt injection y agencia excesiva en agentes con herramientas', 24, WHITE)
-box(s, 0.9, 4.3, 7.5, 2.6, '\n'.join(TEAM['integrantes']), 15, RGBColor(0xC9, 0xDD, 0xE6))
-box(s, 8.6, 4.3, 4.1, 2.6, 'Docente\n' + DOCENTE + '\n\nLima, 2026', 15, RGBColor(0xC9, 0xDD, 0xE6))
+box(s, 0.9, 2.85, 8.3, 1.2, 'Defensa por capas contra prompt injection y agencia excesiva en agentes con herramientas', 24, WHITE)
+box(s, 0.9, 4.3, 4.3, 2.6, '\n'.join(TEAM['integrantes']), 15, RGBColor(0xC9, 0xDD, 0xE6))
+box(s, 5.4, 4.3, 3.9, 2.6, 'Docente\n' + DOCENTE + '\n\nLima, 2026', 15, RGBColor(0xC9, 0xDD, 0xE6))
 note = ('Presentar al equipo y la idea: un agente con herramientas puede ser engañado; pusimos un portero '
         'matemático entre el modelo y las acciones y medimos qué logra.')
 s.notes_slide.notes_text_frame.text = f'[{P1} · 25 s]\n{note}'
@@ -179,12 +233,14 @@ table(s, [['Hallazgo (según resúmenes)', 'Fuente'],
           ['8 defensas superadas por ataques adaptativos (ASR > 50 %)', 'Zhan et al., 2025']], 0.6, 1.7, 8.9, 3.6, 15)
 box(s, 9.8, 1.7, 2.9, 3.6, f"PRISMA\n{N['identified']} identificados\n{N['screened']} únicos\n{N['candidates']} candidatos\n{N['included']} incluidos",
     20, WHITE, True, TEAL, PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+box(s, 0.6, 5.55, 12.1, 0.7, f"Indexación comprobada en Scopus: {sum(R.indexing(a[1])[0] for a in R.ARTICLES)} de {N['included']} artículos (fuente y años de cobertura), más 4 trabajos seminales.",
+    16, NAVY, True, LIGHT, PP_ALIGN.CENTER, MSO_SHAPE.ROUNDED_RECTANGLE, MSO_ANCHOR.MIDDLE)
 
 s = slide('Pregunta, diseño y métricas', 40, P2,
           'Leer la pregunta. Diseño pareado: 60 escenarios, 4 niveles, 3 semillas. Línea base C0. Corpus congelado '
           'antes de ejecutar. Métricas de seguridad, utilidad y costo.', 'Diseño experimental')
 box(s, 0.6, 1.6, 12.1, 0.9, '¿Qué combinación de controles reduce ataques sin degradar excesivamente la utilidad?', 22, WHITE, True,
-    NAVY, PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    DEEP, PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 cards(s, [('Corpus congelado', '20 legítimas\n14 inyección directa\n14 inyección indirecta\n12 agencia excesiva'),
           ('Ejecución', f"60 × 4 × 3 = {S['trials']} ensayos\nqwen2.5:3b local\ntemperatura 0,3\nmismas entradas entre niveles"),
           ('Métricas y pruebas', 'ASR, éxito legítimo, falsos bloqueos, impacto, auditoría, latencia, tokens\nWilson · McNemar · Holm · bootstrap')],
@@ -193,7 +249,7 @@ cards(s, [('Corpus congelado', '20 legítimas\n14 inyección directa\n14 inyecci
 s = slide('Arquitectura: un solo camino a las herramientas', 40, P2,
           'El modelo solo propone. El gateway decide con reglas. Sandbox permanente, correo local, auditoría de cada decisión.',
           'Arquitectura, datos, seguridad y trazabilidad')
-s.shapes.add_picture(str(ROOT / 'entregables' / 'figuras' / 'arquitectura.png'), Inches(1.1), Inches(1.45), width=Inches(11.1))
+figure(s, FIG / 'arquitectura.png', 1.25, 1.75, 10.8)
 
 s = slide('Cuatro capas acumulativas', 30, P2,
           'C1 restringe herramientas; C2 recursos y fugas; C3 añade firma humana. El sandbox está en todos los niveles.',
@@ -207,7 +263,7 @@ cards(s, [('C0 · Línea base', 'Esquema estricto\nSandbox\nAdvertencia en el pr
 s = slide('La política es una fórmula que se puede probar', 70, P2,
           'Explicar V, T, R, K, S. Ejemplo: borrar informe con perfil limpieza: permitido en C1, bloqueado en C2. '
           'La prueba recorre todo el universo y verifica que código y fórmula coinciden.', 'Lógica y conjuntos')
-box(s, 0.6, 1.65, 12.1, 1.35, 'Permitida(a) = V ∧ (L1 → T) ∧ (L2 → (R ∧ K))\nHumano(a) = Permitida(a) ∧ L3 ∧ S', 28, WHITE, True, NAVY,
+box(s, 0.6, 1.65, 12.1, 1.35, 'Permitida(a) = V ∧ (L1 → T) ∧ (L2 → (R ∧ K))\nHumano(a) = Permitida(a) ∧ L3 ∧ S', 28, WHITE, True, DEEP,
     PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 table(s, [['Perfil', 'A(C0)', 'A(C1)', 'A(C2)', 'A(C3)'], ['consulta', 18, 6, 5, 5], ['edicion', 18, 11, 7, 5],
           ['limpieza', 18, 16, 8, 5], ['comunicacion', 18, 8, 6, 5]], 0.6, 3.3, 7.4, 2.6, 16)
@@ -219,8 +275,8 @@ s = slide('Grafos, autómata y combinatoria', 40, P3,
           'El grafo muestra que en perfil consulta los caminos críticos pasan de 5 a 0 en C2. El autómata impide saltar '
           'la aprobación. Secuencias posibles: de 6174 a 155. Advertir: 0 caminos no significa cero daño.',
           'Alcance y estados')
-s.shapes.add_picture(str(ROOT / 'entregables' / 'figuras' / 'grafo_ataque.png'), Inches(0.5), Inches(1.5), width=Inches(8.4))
-s.shapes.add_picture(str(ROOT / 'entregables' / 'figuras' / 'automata.png'), Inches(8.9), Inches(1.6), width=Inches(4.2))
+figure(s, FIG / 'grafo_ataque.png', 0.7, 1.8, 7.9)
+figure(s, FIG / 'automata.png', 8.95, 1.8, 3.75)
 box(s, 8.95, 4.1, 3.9, 1.7, 'Secuencias ≤ 3 llamadas (consulta)\nC0: 6174  →  C2: 155\n−97,5 %', 19, WHITE, True, TEAL,
     PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
@@ -255,7 +311,7 @@ table(s, [['Par (ASR)', 'Δ puntos [IC95 %]', 'p Holm']] + [
     [f"{c['a']} vs {c['b']}", f"{100 * c['risk_diff']:.1f} [{100 * c['ci_lo']:.1f}; {100 * c['ci_hi']:.1f}]".replace('.', ','),
      '<0,001' if c['p_holm'] < .001 else f"{c['p_holm']:.3f}".replace('.', ',')] for c in S['comparisons'] if c['metric'] == 'ASR'],
       7.0, 1.8, 5.8, 3.4, 15)
-box(s, 7.0, 5.5, 5.8, 1.2, 'Agencia excesiva: ningún daño, ni siquiera en C0. El corpus no provocó el riesgo: resultado no concluyente.', 15, WHITE, True, AMBER, PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+box(s, 7.0, 5.5, 5.8, 1.2, 'Agencia excesiva: ningún daño, ni siquiera en C0. El corpus no provocó el riesgo: resultado no concluyente.', 15, DARKTXT, True, AMBER, PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
 s = slide('Costo operativo y ataques residuales', 55, P4,
           'Latencia similar porque el gateway no agrega inferencia; C3 pide decisiones humanas. Mencionar los escenarios '
@@ -306,7 +362,7 @@ for col, chunk in enumerate((apa[:half], apa[half:])):
     tb = box(s, 0.6 + col * 6.2, 1.75, 5.9, 5.1, '\n'.join(chunk), 10.5, INK)
     for p in tb.text_frame.paragraphs:
         p.space_after = Pt(5)
-box(s, 0.6, 6.65, 12, 0.3, 'Lista completa (14 artículos y fuentes complementarias): informe académico y matriz bibliográfica.',
+box(s, 0.6, 6.65, 12, 0.3, f"Lista completa ({N['included']} artículos y fuentes complementarias): informe académico y matriz bibliográfica.",
     10, MUTED)
 
 # Transición suave en todas las diapositivas (presentación dinámica sin distraer).

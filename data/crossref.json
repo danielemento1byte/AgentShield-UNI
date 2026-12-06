@@ -611,5 +611,270 @@
     "crossref"
    ]
   }
+ },
+ "10.1145/3773080": {
+  "verified": true,
+  "title": "The Emerged Security and Privacy of LLM Agent: A Survey with Case Studies",
+  "authors": [
+   "He, Feng",
+   "Zhu, Tianqing",
+   "Ye, Dayong",
+   "Liu, Bo",
+   "Zhou, Wanlei",
+   "Yu, Philip S."
+  ],
+  "venue": "ACM Computing Surveys",
+  "publisher": "Association for Computing Machinery (ACM)",
+  "year": 2025,
+  "type": "journal-article",
+  "page": "1-36",
+  "volume": "58",
+  "issue": "6",
+  "checked": "2026-12-06",
+  "openalex": {
+   "cited_by": 312,
+   "source": "ACM Computing Surveys",
+   "source_type": "journal",
+   "indexed_in": [
+    "arxiv",
+    "crossref",
+    "datacite"
+   ]
+  }
+ },
+ "10.1038/s41467-024-55631-x": {
+  "verified": true,
+  "title": "Prompt injection attacks on vision language models in oncology",
+  "authors": [
+   "Clusmann, Jan",
+   "Ferber, Dyke",
+   "Wiest, Isabella C.",
+   "Schneider, Carolin V.",
+   "Brinker, Titus J.",
+   "Foersch, Sebastian",
+   "Truhn, Daniel",
+   "Kather, Jakob Nikolas"
+  ],
+  "venue": "Nature Communications",
+  "publisher": "Springer Science and Business Media LLC",
+  "year": 2025,
+  "type": "journal-article",
+  "page": null,
+  "volume": "16",
+  "issue": "1",
+  "checked": "2026-12-06",
+  "openalex": {
+   "cited_by": 145,
+   "source": "Nature Communications",
+   "source_type": "journal",
+   "indexed_in": [
+    "arxiv",
+    "crossref",
+    "datacite",
+    "doaj",
+    "pubmed"
+   ]
+  }
+ },
+ "10.1016/j.icte.2025.12.001": {
+  "verified": true,
+  "title": "From prompt injections to protocol exploits: Threats in LLM-powered AI agents workflows",
+  "authors": [
+   "Ferrag, Mohamed Amine",
+   "Tihanyi, Norbert",
+   "Hamouda, Djallel",
+   "Maglaras, Leandros",
+   "Lakas, Abderrahmane",
+   "Debbah, Merouane"
+  ],
+  "venue": "ICT Express",
+  "publisher": "Elsevier BV",
+  "year": 2026,
+  "type": "journal-article",
+  "page": "353-383",
+  "volume": "12",
+  "issue": "2",
+  "checked": "2026-12-06",
+  "openalex": {
+   "cited_by": 204,
+   "source": "ICT Express",
+   "source_type": "journal",
+   "indexed_in": [
+    "arxiv",
+    "crossref",
+    "datacite",
+    "doaj"
+   ]
+  }
+ },
+ "10.3390/info17010054": {
+  "verified": true,
+  "title": "Prompt Injection Attacks in Large Language Models and AI Agent Systems: A Comprehensive Review of Vulnerabilities, Attack Vectors, and Defense Mechanisms",
+  "authors": [
+   "Gulyamov, Saidakhror",
+   "Gulyamov, Said",
+   "Rodionov, Andrey",
+   "Khursanov, Rustam",
+   "Mekhmonov, Kambariddin",
+   "Babaev, Djakhongir",
+   "Rakhimjonov, Akmaljon"
+  ],
+  "venue": "Information",
+  "publisher": "MDPI AG",
+  "year": 2026,
+  "type": "journal-article",
+  "page": "54",
+  "volume": "17",
+  "issue": "1",
+  "checked": "2026-12-06",
+  "openalex": {
+   "cited_by": 122,
+   "source": "Information",
+   "source_type": "journal",
+   "indexed_in": [
+    "crossref",
+    "doaj"
+   ]
+  }
+ },
+ "10.1109/access.2026.3656849": {
+  "verified": true,
+  "title": "A Systematic Review of Prompt Injection Attacks on Large Language Models: Trends, Taxonomy, Evaluation, Defenses, and Opportunities",
+  "authors": [
+   "Damacena Duarte, Jaqueline",
+   "Cândido, Guilherme D.",
+   "De Britto Filho, José Ricardo A.",
+   "Souza Neto, João",
+   "Da Costa, Elena J.",
+   "Da Costa, João Paulo Javidi",
+   "Peotta De Melo, Laerte"
+  ],
+  "venue": "IEEE Access",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "year": 2026,
+  "type": "journal-article",
+  "page": "12875-12899",
+  "volume": "14",
+  "issue": null,
+  "checked": "2026-12-06",
+  "openalex": {
+   "cited_by": 41,
+   "source": "IEEE Access",
+   "source_type": "journal",
+   "indexed_in": [
+    "crossref",
+    "doaj"
+   ]
+  }
+ },
+ "10.1109/tifs.2026.3666893": {
+  "verified": true,
+  "title": "PromptFuzz: Harnessing Fuzzing Techniques for Robust Testing of Prompt Injection in LLMs",
+  "authors": [
+   "Shao, Yangguang",
+   "Yu, Jiahao",
+   "Miao, Hanwen",
+   "Gou, Gaopeng",
+   "Li, Zhen",
+   "Shi, Junzheng"
+  ],
+  "venue": "IEEE Transactions on Information Forensics and Security",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "year": 2026,
+  "type": "journal-article",
+  "page": "2727-2741",
+  "volume": "21",
+  "issue": null,
+  "checked": "2026-12-06",
+  "openalex": {
+   "cited_by": 36,
+   "source": "IEEE Transactions on Information Forensics and Security",
+   "source_type": "journal",
+   "indexed_in": [
+    "arxiv",
+    "crossref",
+    "datacite"
+   ]
+  }
+ },
+ "10.1007/s00521-026-12266-x": {
+  "verified": true,
+  "title": "Indirect prompt injection in large language models",
+  "authors": [
+   "Milani, Alfredo",
+   "Franzoni, Valentina",
+   "Florindi, Emanuele"
+  ],
+  "venue": "Neural Computing and Applications",
+  "publisher": "Springer Science and Business Media LLC",
+  "year": 2026,
+  "type": "journal-article",
+  "page": null,
+  "volume": "38",
+  "issue": "13",
+  "checked": "2026-12-06",
+  "openalex": {
+   "cited_by": 11,
+   "source": "Neural Computing and Applications",
+   "source_type": "journal",
+   "indexed_in": [
+    "crossref"
+   ]
+  }
+ },
+ "10.3390/computers15090570": {
+  "verified": true,
+  "title": "Evaluating Indirect Prompt Injection Defenses in Tool-Using LLM Agents: Security, Utility, and Replication",
+  "authors": [
+   "Khan, Adil",
+   "AlKhanbashi, Khaled",
+   "Mohamed, Azza"
+  ],
+  "venue": "Computers",
+  "publisher": "MDPI AG",
+  "year": 2026,
+  "type": "journal-article",
+  "page": "570",
+  "volume": "15",
+  "issue": "9",
+  "checked": "2026-12-06",
+  "openalex": {
+   "cited_by": 9,
+   "source": "Computers",
+   "source_type": "journal",
+   "indexed_in": [
+    "crossref",
+    "doaj"
+   ]
+  }
+ },
+ "10.3390/computation14050098": {
+  "verified": true,
+  "title": "Securing Tool-Using AI Agents Against Injection and Authority Misuse",
+  "authors": [
+   "Kanaker, Hasan",
+   "Fakhouri, Hussam",
+   "Karim, Nader Abdel",
+   "Abuhamdeh, Maher",
+   "Ismail, Nurul Halimatul Asmak",
+   "Fakhouri, Sandi"
+  ],
+  "venue": "Computation",
+  "publisher": "MDPI AG",
+  "year": 2026,
+  "type": "journal-article",
+  "page": "98",
+  "volume": "14",
+  "issue": "5",
+  "checked": "2026-12-06",
+  "openalex": {
+   "cited_by": 3,
+   "source": "Computation",
+   "source_type": "journal",
+   "indexed_in": [
+    "crossref",
+    "doaj"
+   ]
+  }
  }
 }
