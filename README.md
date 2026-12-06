@@ -129,8 +129,18 @@ docs/                   matemática, prompts, declaración de IA, capturas
 ## Documentación e historial
 [Matemática discreta](docs/MATEMATICA_DISCRETA.md) · [Prompts](docs/PROMPTS.md) · [Declaración de uso de IA](docs/DECLARACION_IA.md) · [Historial de versiones](CHANGELOG.md)
 
-## Informe y artículo
-[Informe académico](entregables/03_Informe_academico.pdf) · [Artículo científico](entregables/04_Articulo_cientifico_TECNIA.pdf)
+## Entregables académicos
+| Documento | Archivo |
+|---|---|
+| Matriz bibliográfica (14 artículos) | [01_Matriz_bibliografica.xlsx](entregables/01_Matriz_bibliografica.xlsx) |
+| Protocolo de investigación | [02_Protocolo_investigacion.pdf](entregables/02_Protocolo_investigacion.pdf) |
+| Informe académico (23 páginas sin anexos) | [03_Informe_academico.pdf](entregables/03_Informe_academico.pdf) |
+| Artículo científico (6 páginas) | [04_Articulo_cientifico_TECNIA.pdf](entregables/04_Articulo_cientifico_TECNIA.pdf) |
+| Presentación (14 diapositivas, 12 minutos) | [05_Presentacion_AgentShield.pptx](entregables/05_Presentacion_AgentShield.pptx) |
+| Guion de exposición y defensa | [06_Guion_12min_y_defensa.pdf](entregables/06_Guion_12min_y_defensa.pdf) |
+| Guía y 30 preguntas de defensa | [07_Guia_defensa_y_30_preguntas.pdf](entregables/07_Guia_defensa_y_30_preguntas.pdf) |
+| Video de respaldo (sin voz) | [08_Video_respaldo_demo.mp4](entregables/08_Video_respaldo_demo.mp4) |
+| Matriz de cumplimiento | [09_Matriz_cumplimiento.pdf](entregables/09_Matriz_cumplimiento.pdf) |
 
 ## Licencia
 Código bajo licencia [MIT](LICENSE). Las obras citadas pertenecen a sus autores.

@@ -109,8 +109,19 @@ def main():
         readme, n = re.subn(r'## Equipo\n.*?\n(?=## )', f'## Equipo\n{TEAM_ALIAS} · estudiantes de segundo ciclo, FIIS–UNI.\n\n', readme, flags=re.S)
         assert n == 1
     if args.informes:
-        readme += ('\n## Informe y artículo\n[Informe académico](entregables/03_Informe_academico.pdf) · '
-                   '[Artículo científico](entregables/04_Articulo_cientifico_TECNIA.pdf)\n')
+        filas = [
+            ('Matriz bibliográfica (14 artículos)', '01_Matriz_bibliografica.xlsx'),
+            ('Protocolo de investigación', '02_Protocolo_investigacion.pdf'),
+            ('Informe académico (23 páginas sin anexos)', '03_Informe_academico.pdf'),
+            ('Artículo científico (6 páginas)', '04_Articulo_cientifico_TECNIA.pdf'),
+            ('Presentación (14 diapositivas, 12 minutos)', '05_Presentacion_AgentShield.pptx'),
+            ('Guion de exposición y defensa', '06_Guion_12min_y_defensa.pdf'),
+            ('Guía y 30 preguntas de defensa', '07_Guia_defensa_y_30_preguntas.pdf'),
+            ('Video de respaldo (sin voz)', '08_Video_respaldo_demo.mp4'),
+            ('Matriz de cumplimiento', '09_Matriz_cumplimiento.pdf'),
+        ]
+        readme += '\n## Entregables académicos\n| Documento | Archivo |\n|---|---|\n'
+        readme += ''.join(f'| {t} | [{f}](entregables/{f}) |\n' for t, f in filas)
     if args.licencia:
         names = ', '.join(team['integrantes'])
         (DEST / 'LICENSE').write_text(MIT.format(names=names), encoding='utf-8', newline='\n')
